@@ -86,7 +86,7 @@ ButterflyMxApp.getInstance(context).signOut()
 Register your app for call events. You can do it before sign in.
 <br>_(e.g. inside the class that extends android.app.Application, inside your main activity, ...)_
 ```
-ButterflyMxCall.getInstance(this).events.register(object : CallReqStateListener{
+ButterflyMxCall.getInstance(context).events.register(object : CallReqStateListener{
     override fun onCallReqState(state: CallReqState, call: Call, panelID: String, panelName: String) {
         // inform the user about a new call status (e.g. show a notification)
         when(state){
@@ -100,6 +100,28 @@ ButterflyMxCall.getInstance(this).events.register(object : CallReqStateListener{
             }
             CallReqState.MISSED -> {
                 // the call was missed
+            }
+        }
+    }
+})
+```
+
+### Video call
+To preview a call use the function `Call.preview(incomingSV: SurfaceView, outgoingSV: SurfaceView, listener : CallStateListener)`. An incoming video will be shown on `incomingSV`.
+<br>To answer use `Call.answer()`. You cannot open the door or enable camera/mic/speaker before answer the call.
+<br>To hang up use `Call.hangUp()`. 
+<br>To open door use `Call.openDoor()`. 
+<br>To switch microphone use `Call.muteMic(true/false)`. 
+<br>To switch speakerphone use `Call.enableSpeaker(true/false)`. 
+<br>To enable the camera use `Call.enableCamera(true/false)`. 
+
+```
+mCall = ButterflyMxCall.getInstance(this@CallActivity).manageCall(intent.getStringExtra("guid"))
+mCall!!.preview(mVideoViewIncoming!!, mVideoViewOutgoing!!, object : CallStateListener {
+    override fun onCallState(state: CallState) {
+        runOnUiThread {
+            when(state){
+                CallState.DISMISSED -> finish()
             }
         }
     }
