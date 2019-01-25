@@ -1,0 +1,107 @@
+ButterflyMX SDK enables Android apps to receive video calls from ButterflyMX intercom system and open a door.
+<br>
+## Prerequisites
+Before you install the SDK:
+1. If you haven't already, [add Firebase to your Android project](https://firebase.google.com/docs/android/setup).
+2. Get `ClientID` and `SecretID` from the ButteflyMX development team.
+
+## Set up the ButterflyMX SDK
+1. In Android Studio, add the SDK dependency to your app-level build.gradle file:  
+```
+implementation 'com.butterflymx:sdk-core:0.0.5@arr'
+implementation 'com.butterflymx.sdk.call:sdk-call:0.0.3@arr'
+```
+
+2. Add the following to your app's manifest:
+* Permissions:  
+```
+<uses-permission android:name="android.permission.INTERNET" /> 
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+<uses-permission android:name="android.permission.WAKE_LOCK" />
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+```
+
+* A service:  
+```
+<service android:name="com.butterflymx.sdk.call.AppService" android:stopWithTask="true" />
+```
+
+3. Modify the class that extends FirebaseMessagingService:
+* Notify the SDK on a new FCM token. Add lines inside onNewToken(String token) function:
+```
+override fun onNewToken(token: String?) {
+    if (ButterflyMxApp.getInstance(this).isAuthorized())
+        ButterflyMxApp.getInstance(this).registerCloudMessaging(token)
+    ...
+}
+```
+* Notify the SDK on a new cloud message. Add lines inside onMessageReceived(remoteMessage: RemoteMessage?) function:
+```
+override fun onMessageReceived(remoteMessage: RemoteMessage?) {
+    if (ButterflyMxApp.getInstance(this).notifyCloudMessageReceived(remoteMessage.from!!, remoteMessage.data)) {
+        return // no needs to continue, this is a cloud message from ButterflyMX system
+    }
+   ...
+}
+```
+`notifyCloudMessageReceived` function returns true if it is a cloud message from the ButterflyMX system
+
+
+## Working with the SDK
+
+### Sign in(out)
+* Sign in.
+<br>_No needs to call it every time an app starts._
+```
+val auth = AuthData.Builder()
+        .setEmail("user.email@company.org")
+        .setPassword("password")
+        .setClientID("YOUR_CLIENT_ID")
+        .setSecretID("YOUR_SECRET_ID")
+        .setCallBack(object : RequestCallBack{
+            override fun onSuccess() {
+                // notify SDK about current FCM token
+                val token = FirebaseInstanceId.getInstance()?.token
+                ButterflyMxApp.getInstance(context).registerCloudMessaging(token ?: return)
+                ... // notify a user about a successful result (e.g. go to another screen)
+            }
+
+            override fun onFailure(e: Exception) {
+                ... // notify a user about a failure result (e.g. show alert dialog)
+            }
+
+        }).build()
+
+ButterflyMxApp.getInstance(context).signIn(auth)
+```
+* Sign out
+```
+ButterflyMxApp.getInstance(context).signOut()
+```
+
+### Register for call events
+Register your app for call events. You can do it before sign in.
+<br>_(e.g. inside the class that extends android.app.Application, inside your main activity, ...)_
+```
+ButterflyMxCall.getInstance(this).events.register(object : CallReqStateListener{
+    override fun onCallReqState(state: CallReqState, call: Call, panelID: String, panelName: String) {
+        // inform the user about a new call status (e.g. show a notification)
+        when(state){
+            CallReqState.NEW -> {
+                // A new call.
+                // If you are going to accept a call later (e.g. after click on a notification),
+                // you will need the Call.guid
+            }
+            CallReqState.ACCEPTED_ON_ANOTHER_DEVICE -> {
+                // the call was answered on another device
+            }
+            CallReqState.MISSED -> {
+                // the call was missed
+            }
+        }
+    }
+})
+```
