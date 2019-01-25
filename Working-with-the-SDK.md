@@ -30,7 +30,7 @@ implementation 'com.butterflymx.sdk.call:sdk-call:0.0.3@arr'
 ```
 
 3. Modify the class that extends FirebaseMessagingService:
-* Notify the SDK on a new FCM token. Add lines inside onNewToken(token: String?) function:
+* Notify the SDK on a new FCM token. Add lines inside `onNewToken(token: String?)` function:
 ```
 override fun onNewToken(token: String?) {
     if (ButterflyMxApp.getInstance(this).isAuthorized())
@@ -38,7 +38,7 @@ override fun onNewToken(token: String?) {
     ...
 }
 ```
-* Notify the SDK on a new cloud message. Add lines inside onMessageReceived(remoteMessage: RemoteMessage?) function:
+* Notify the SDK on a new cloud message. Add lines inside `onMessageReceived(remoteMessage: RemoteMessage?)` function:
 ```
 override fun onMessageReceived(remoteMessage: RemoteMessage?) {
     if (ButterflyMxApp.getInstance(this).notifyCloudMessageReceived(remoteMessage.from!!, remoteMessage.data)) {
@@ -47,7 +47,7 @@ override fun onMessageReceived(remoteMessage: RemoteMessage?) {
    ...
 }
 ```
-`notifyCloudMessageReceived` function returns true if it is a cloud message from the ButterflyMX system
+`notifyCloudMessageReceived(...)` function returns true if it is a cloud message from the ButterflyMX system
 
 
 ## Working with the SDK
