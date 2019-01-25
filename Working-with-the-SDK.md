@@ -93,13 +93,13 @@ ButterflyMxCall.getInstance(context).events.register(object : CallReqStateListen
             CallReqState.NEW -> {
                 // A new call.
                 // If you are going to accept a call later (e.g. after click on a notification),
-                // you will need the Call.guid
+                // you will need the call GUID, get it here Call.guid
             }
             CallReqState.ACCEPTED_ON_ANOTHER_DEVICE -> {
-                // the call was answered on another device
+                // the call has been answered on another device
             }
             CallReqState.MISSED -> {
-                // the call was missed
+                // the call has been missed
             }
         }
     }
