@@ -107,13 +107,18 @@ ButterflyMxCall.getInstance(context).events.register(object : CallReqStateListen
 ```
 
 ### Video call
-To preview a call use the function `Call.preview(incomingSV: SurfaceView, outgoingSV: SurfaceView, listener : CallStateListener)`. An incoming video will be shown on `incomingSV`.
-<br>To answer use `Call.answer()`. You cannot open the door or enable camera/mic/speaker before answer the call.
+To preview a call use the function 
+```
+Call.preview(incomingSV: SurfaceView, outgoingSV: SurfaceView, listener : CallStateListener)
+```
+An incoming video will be shown on `incomingSV`.
+<br>To answer use `Call.answer()`. 
+**You cannot open the door or enable camera/mic/speaker before answer the call.**
 <br>To hang up use `Call.hangUp()`. 
-<br>To open door use `Call.openDoor()`. 
-<br>To switch microphone use `Call.muteMic(true/false)`. 
-<br>To switch speakerphone use `Call.enableSpeaker(true/false)`. 
-<br>To enable the camera use `Call.enableCamera(true/false)`. 
+<br>To open the door use `Call.openDoor()`. 
+<br>To switch a microphone use `Call.muteMic(true/false)`. 
+<br>To switch a speakerphone use `Call.enableSpeaker(true/false)`. 
+<br>To enable a camera use `Call.enableCamera(true/false)`. 
 
 ```
 mCall = ButterflyMxCall.getInstance(this@CallActivity).manageCall(intent.getStringExtra("guid"))
