@@ -112,7 +112,7 @@ To preview a call use the function
 Call.preview(incomingSV: SurfaceView, outgoingSV: SurfaceView, listener : CallStateListener)
 ```
 An incoming video will be shown on `incomingSV`.  
-To get a Call object use `manageCall(callGuid: String)`  
+To get a Call object use `manageCall(callGuid: String)` function.
 Example:
 ```
 mCall = ButterflyMxCall.getInstance(this@CallActivity).manageCall(intent.getStringExtra("guid"))
