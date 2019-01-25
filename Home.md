@@ -1,7 +1,7 @@
 # Welcome to the android-demo-app wiki!
 
 <br>To become familiar with the ButterflyMX Android SDK, review our sample app.
-<br>How to get started with the SDK on your app.
+<br>[How to get started with the SDK on your app.](https://github.com/runslikebutter/android-demo-app/wiki/Working-with-the-SDK)
 
 ## To get started with the sample app
 1. Have Firebase project.
