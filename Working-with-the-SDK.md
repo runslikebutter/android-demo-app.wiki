@@ -30,7 +30,7 @@ implementation 'com.butterflymx.sdk.call:sdk-call:0.0.3@arr'
 ```
 
 3. Modify the class that extends FirebaseMessagingService:
-* Notify the SDK on a new FCM token. Add lines inside onNewToken(String token) function:
+* Notify the SDK on a new FCM token. Add lines inside onNewToken(token: String?) function:
 ```
 override fun onNewToken(token: String?) {
     if (ButterflyMxApp.getInstance(this).isAuthorized())
