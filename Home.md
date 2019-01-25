@@ -9,5 +9,5 @@
 
 ## Work with the sample app
 1. Download the sample app from the [current repository](https://github.com/runslikebutter/android-demo-app/).
-2. Add the file you got when setup the Firebase project for Android to `./app/google-services.json`.
+2. Add the file `./app/google-services.json` you got when setup the Firebase project for Android.
 3. Update `ClientID` and `SecretID` inside the file `./app/src/main/java/com/butterflymx/butterflymxapiclient/signinsignup/login/LoginFragmentPresenter`.
