@@ -8,6 +8,14 @@ Before you install the SDK:
 ## Set up the ButterflyMX SDK
 1. In Android Studio, add the SDK dependency to your app-level build.gradle file:  
 ```
+dependencies {
+  ...
+implementation ‘com.squareup.retrofit2:retrofit:2.4.0’
+implementation ‘com.squareup.retrofit2:converter-moshi:2.3.0’
+implementation ‘moe.banana:moshi-jsonapi:3.2.2’
+implementation ‘com.google.dagger:dagger:2.16’
+kapt ‘com.google.dagger:dagger-compiler:2.16’
+
 implementation 'com.butterflymx:sdk-core:0.0.5@arr'
 implementation 'com.butterflymx.sdk.call:sdk-call:0.0.3@arr'
 ```
