@@ -143,3 +143,5 @@ mCall!!.preview(mVideoViewIncoming!!, mVideoViewOutgoing!!, object : CallStateLi
 <br>To switch a microphone use `Call.muteMic(true/false)`. 
 <br>To switch a speakerphone use `Call.enableSpeaker(true/false)`. 
 <br>To enable a camera use `Call.enableCamera(true/false)`. 
+
+_Note: SDK needs Camera and Microphone permissions for video calls, so request the from the user (more here https://developer.android.com/training/permissions/requesting)._
