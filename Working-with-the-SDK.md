@@ -3,7 +3,8 @@ ButterflyMX SDK enables Android apps to receive video calls from ButterflyMX int
 ## Prerequisites
 Before you install the SDK:
 1. If you haven't already, [add Firebase to your Android project](https://firebase.google.com/docs/android/setup).
-2. Get `ClientID` and `SecretID` from the ButteflyMX development team.
+2. Provide Legacy Server Key (go to Firebase Project settings -> Cloud Messaging -> Project credentials) 
+3. Get `ClientID` and `SecretID` from the ButteflyMX development team.
 
 ## Set up the ButterflyMX SDK
 1. In Android Studio, add the SDK dependency to your app-level build.gradle file:  
