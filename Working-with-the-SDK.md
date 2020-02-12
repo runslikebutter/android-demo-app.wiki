@@ -61,6 +61,25 @@ override fun onMessageReceived(remoteMessage: RemoteMessage?) {
 
 ## Working with the SDK
 
+### Authorization
+ButterflyMX system uses oAuth2 authorization process, you can implement this process by your self or SDK could help you with it.
+* You own oAuth implementation.
+<br>_No needs to call it every time an app starts._
+```
+After you get access and refresh tokens, provide them to SDK:
+
+BMXCore.getInstance(this).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"), object : RequestCallBack {
+            override fun onSuccess() {
+                ...
+            }
+
+            override fun onFailure(e: Exception) {
+                ...
+            }
+        })
+
+* Sign in.
+
 ### Sign in(out)
 * Sign in.
 <br>_No needs to call it every time an app starts._
