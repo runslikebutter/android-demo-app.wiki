@@ -123,7 +123,7 @@ if (requestCode == REQUEST_CODE) {
 ```
 
 ### Sign in(out)
-* Sign in.
+* Sign in (deprecated).
 <br>_No needs to call it every time an app starts._
 ```
 val auth = AuthData.Builder()
