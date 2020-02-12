@@ -95,7 +95,7 @@ In your project, open your_app > Gradle Scripts > build.gradle (Module: app) and
 * `defaultConfig` section
 ```
 android.defaultConfig.manifestPlaceholders = [
-     'appAuthRedirectScheme': 'demoapp'
+     'appAuthRedirectScheme': 'com.butterflymx.oauth'
 ]
 ```
 3. Register `AuthorizationListener` (Optional):
