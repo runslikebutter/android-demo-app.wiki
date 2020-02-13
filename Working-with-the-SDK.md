@@ -63,7 +63,16 @@ override fun onMessageReceived(remoteMessage: RemoteMessage?) {
 
 ### Authorization
 ButterflyMX system uses oAuth2 authorization process, you can implement this process by your self or SDK could help you with it.
-<br>_No needs to call it every time an app starts._
+
+First of all you need to provide the Client ID and Secret to SDK, there are 2 ways to do it:
+* Open your /app/res/values/strings.xml file and add the following:
+```
+<string name="butterflymx_client_id">[CLIENT_ID]</string>
+<string name="butterflymx_secret_id">[SECRET]</string>
+```
+* Or provide them directly to SDK:
+`BMXCore.getInstance(this).setAuthConfig("CLIENT_ID", "SECRET")`
+
 
 #### Your own oAuth implementation
 After you get an access and a refresh token, provide them to SDK:
@@ -80,16 +89,7 @@ BMXCore.getInstance(this).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"), 
 ```
 
 #### Use SDK for oAuth authorization
-1. Provide the client ID and secret to SDK, there are 2 ways to do it:
-* Open your /app/res/values/strings.xml file and add the following:
-```
-<string name="butterflymx_client_id">[CLIENT_ID]</string>
-<string name="butterflymx_secret_id">[SECRET]</string>
-```
-* Or provide them directly to SDK:
-`BMXCore.getInstance(this).setAuthConfig("CLIENT_ID", "SECRET")`
-
-2. Integrate additional SDK
+1. Integrate additional SDK
 In your project, open your_app > Gradle Scripts > build.gradle (Module: app) and add the following:
 * `dependencies` section `implementation 'net.openid:appauth:0.7.1'`
 * `defaultConfig` section
@@ -98,7 +98,7 @@ android.defaultConfig.manifestPlaceholders = [
      'appAuthRedirectScheme': 'com.butterflymx.oauth'
 ]
 ```
-3. Register `AuthorizationListener` (Optional):
+2. Register `AuthorizationListener` (Optional):
 ```
 BMXCore.getInstance(this).events.register(object : AuthorizationListener {
     override fun onSuccess() {
@@ -110,12 +110,12 @@ BMXCore.getInstance(this).events.register(object : AuthorizationListener {
     }
 })
 ```
-4. Start an intent(provided by SDK) for oAuth authorization:
+3. Start an intent(provided by SDK) for oAuth authorization:
 ```
 val oAuthIntent = BMXCore.getInstance(this).getAuthorizationRequestIntent()
 startActivityForResult(oAuthIntent, REQUEST_CODE)
 ```
-5. In your `onActivityResult` method, call `processAuthorizationResponse()` to pass the authorization results:
+4. In your `onActivityResult` method, call `processAuthorizationResponse()` to pass the authorization results:
 ```
 if (requestCode == REQUEST_CODE) {
     BMXCore.getInstance(this).processAuthorizationResponse(data!!)
