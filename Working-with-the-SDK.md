@@ -49,6 +49,19 @@ override fun onNewToken(token: String?) {
 
 ## Working with the SDK
 
+### Configure SDK
+You can change the default SDK configurations, check an example below:
+```
+val config = BMXConfig.Builder()
+                .setEndpointType(EndpointType.PROD)
+                .setAuthConfig(clientId, secret)
+                .enableDefaultLogger(false)
+                .setLogger(CustomLogger())
+                .build()
+BMXCore.getInstance(this).setConfig(config)
+```
+_Note: Set it before any SDK interactions (e.g. inside `Application.onCreate()` method)._
+
 ### Authorization
 ButterflyMX system uses oAuth2 authorization process, you can implement this process by your self or SDK could help you with it.
 
@@ -59,11 +72,15 @@ First of all you need to provide the Client ID and Secret to SDK, there are 2 wa
 <string name="butterflymx_secret_id">[SECRET]</string>
 ```
 * Or provide them directly to SDK:
-`BMXCore.getInstance(this).setAuthConfig("CLIENT_ID", "SECRET")`
-
+```
+val config = BMXConfig.Builder()
+                .setAuthConfig("CLIENT_ID", "SECRET")
+                .build()
+BMXCore.getInstance(this).setConfig(config)
+```
 
 #### Your own oAuth implementation
-After you get an access and a refresh token, provide them to SDK:
+After you get an access token and a refresh token, provide them to SDK:
 ```
 BMXCore.getInstance(this).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"), object : RequestCallBack {
             override fun onSuccess() {
@@ -83,9 +100,11 @@ In your project, open your_app > Gradle Scripts > build.gradle (Module: app) and
 * `defaultConfig` section
 ```
 android.defaultConfig.manifestPlaceholders = [
-     'appAuthRedirectScheme': 'com.butterflymx.oauth'
+     'appAuthRedirectScheme': 'YOUR_AUTH_REDIRECT_SCHEME'
 ]
 ```
+_The Auth redirect scheme will be `com.butterflymx.oauth` for `com.butterflymx.oauth://oauth` redirect URI._
+
 2. Register `AuthorizationListener` (Optional):
 ```
 BMXCore.getInstance(this).events.register(object : AuthorizationListener {
@@ -100,7 +119,7 @@ BMXCore.getInstance(this).events.register(object : AuthorizationListener {
 ```
 3. Start an intent(provided by SDK) for oAuth authorization:
 ```
-val oAuthIntent = BMXCore.getInstance(this).getAuthorizationRequestIntent()
+val oAuthIntent = BMXCore.getInstance(this).getAuthorizationRequestIntent("YOUR_AUTH_REDIRECT_URI")
 startActivityForResult(oAuthIntent, REQUEST_CODE)
 ```
 4. In your `onActivityResult` method, call `processAuthorizationResponse()` to pass the authorization results:
@@ -110,34 +129,9 @@ if (requestCode == REQUEST_CODE) {
 } 
 ```
 
-### Sign in(out)
-* Sign in (deprecated).
-<br>_No needs to call it every time an app starts._
+### Sign out
 ```
-val auth = AuthData.Builder()
-        .setEmail("user.email@company.org")
-        .setPassword("password")
-        .setClientID("YOUR_CLIENT_ID")
-        .setSecretID("YOUR_SECRET_ID")
-        .setCallBack(object : RequestCallBack{
-            override fun onSuccess() {
-                // notify SDK about current FCM token
-                val token = FirebaseInstanceId.getInstance()?.token
-                ButterflyMxApp.getInstance(context).registerCloudMessaging(token ?: return)
-                ... // notify a user about a successful result (e.g. go to another screen)
-            }
-
-            override fun onFailure(e: Exception) {
-                ... // notify a user about a failure result (e.g. show alert dialog)
-            }
-
-        }).build()
-
-ButterflyMxApp.getInstance(context).signIn(auth)
-```
-* Sign out
-```
-ButterflyMxApp.getInstance(context).signOut()
+BMXCore.getInstance(context).signOut()
 ```
 
 ### Register for call events
