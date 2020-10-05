@@ -14,8 +14,8 @@ implementation ‘moe.banana:moshi-jsonapi:3.2.2’
 implementation ‘com.google.dagger:dagger:2.16’
 kapt ‘com.google.dagger:dagger-compiler:2.16’
 
-implementation 'com.butterflymx:sdk-core:0.0.5@arr'
-implementation 'com.butterflymx.sdk.call:sdk-call:0.0.3@arr'
+implementation 'com.butterflymx:sdk-core:1.1.8@arr'
+implementation 'com.butterflymx.sdk.call:sdk-call:1.1.92@arr'
 ```
 
 2. Add the following to your app's manifest:
@@ -35,8 +35,9 @@ implementation 'com.butterflymx.sdk.call:sdk-call:0.0.3@arr'
 <service android:name="com.butterflymx.sdk.call.AppService" android:stopWithTask="true" />
 ```
 
-3. Modify the class that extends FirebaseMessagingService:
-* Notify the SDK on a new FCM token. Add lines inside `onNewToken(token: String?)` function:
+3. Notify the SDK on a new FCM token
+_(Optional. In a case, if you use FCM to deliver ButterflyMX call statuses)_ 
+Modify the class that extends FirebaseMessagingService, add lines inside `onNewToken(token: String?)` function:
 ```
 override fun onNewToken(token: String?) {
     if (ButterflyMxApp.getInstance(this).isAuthorized())
@@ -44,17 +45,6 @@ override fun onNewToken(token: String?) {
     ...
 }
 ```
-* Notify the SDK on a new cloud message. Add lines inside `onMessageReceived(remoteMessage: RemoteMessage?)` function:
-```
-override fun onMessageReceived(remoteMessage: RemoteMessage?) {
-    if (ButterflyMxApp.getInstance(this).notifyCloudMessageReceived(remoteMessage.from!!, remoteMessage.data)) {
-        return // no needs to continue, this is a cloud message from ButterflyMX system
-    }
-   ...
-}
-```
-`notifyCloudMessageReceived(...)` function returns true if it is a cloud message from the ButterflyMX system
-
 
 ## Working with the SDK
 
