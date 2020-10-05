@@ -148,28 +148,27 @@ if (requestCode == REQUEST_CODE) {
 BMXCore.getInstance(context).signOut()
 ```
 
-### Register for call events
-Register your app for call events. You can do it before sign in.
-<br>_(e.g. inside the class that extends android.app.Application, inside your main activity, ...)_
+### Register for new call statuses
 ```
-ButterflyMxCall.getInstance(context).events.register(object : CallReqStateListener{
-    override fun onCallReqState(state: CallReqState, call: Call, panelID: String, panelName: String) {
-        // inform the user about a new call status (e.g. show a notification)
-        when(state){
-            CallReqState.NEW -> {
-                // A new call.
-                // If you are going to accept a call later (e.g. after click on a notification),
-                // you will need the call GUID, get it here Call.guid
+BMXCall.getInstance(this).events.register(object : CallStateListener {
+            override fun onCallState(state: CallState, call: Call) {
+                Log.i("CallState", "New call status: $state, call GUID: ${call.guid})")
+                when(state){
+                    CallState.NEW -> {
+                       // you have a new incoming call
+                    }
+                    CallState.ACCEPTED_ON_ANOTHER_DEVICE -> {
+                        // the call has been answered on another device
+                    }
+                    CallState.ACCEPTED -> {
+                        // the call has been accepted
+                    }
+                    CallState.END -> {
+                        // Call has been ended, so you can close the call screen
+                    }
+                }
             }
-            CallReqState.ACCEPTED_ON_ANOTHER_DEVICE -> {
-                // the call has been answered on another device
-            }
-            CallReqState.MISSED -> {
-                // the call has been missed
-            }
-        }
-    }
-})
+        })
 ```
 
 ### Video call
@@ -181,19 +180,11 @@ To preview a call use the function
 Call.preview(incomingSV: SurfaceView, outgoingSV: SurfaceView, listener : CallStateListener)
 ```
 An incoming video will be shown on `incomingSV`.  
-To get a Call object use `manageCall(callGuid: String)` function.  
+To get a Call object use `getCall(callGuid: String)` function.  
 Example:
 ```
-mCall = ButterflyMxCall.getInstance(this@CallActivity).manageCall(intent.getStringExtra("guid"))
-mCall!!.preview(mVideoViewIncoming!!, mVideoViewOutgoing!!, object : CallStateListener {
-    override fun onCallState(state: CallState) {
-        runOnUiThread {
-            when(state){
-                CallState.DISMISSED -> finish()
-            }
-        }
-    }
-})
+val mCall = BMXCall.getInstance(context).getCall(intent.getStringExtra("call_guid"))
+mCall.preview(mVideoViewIncoming!!, mVideoViewOutgoing!!)
 ```
 
 <br>To answer use `Call.answer()`. 
