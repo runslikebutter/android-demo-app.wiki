@@ -3,7 +3,7 @@ ButterflyMX SDK enables Android apps to receive video calls from ButterflyMX int
 ## Prerequisites
 Before you install the SDK you need to get `ClientID`, `SecretID` and `Redirect URI` from the ButteflyMX development team.
 
-## Set up the ButterflyMX SDK
+## Getting Started
 1. In Android Studio, add the SDK dependency to your app-level build.gradle file:  
 ```
 dependencies {
@@ -35,8 +35,22 @@ implementation 'com.butterflymx.sdk.call:sdk-call:1.1.92@arr'
 <service android:name="com.butterflymx.sdk.call.AppService" android:stopWithTask="true" />
 ```
 
-3. Notify the SDK on a new FCM token<BR/>
-_(Optional. In a case you use FCM to deliver ButterflyMX call statuses)_ <BR/>
+3. Notify the SDK about every new ButterflyMX call status
+
+The ButterflyMX server will notify your system about every new call status via Web Socket. You need to deliver this information to your Android app ( e.g. using FCM or some another way) and notify the SDK about it.
+
+For this purpose use `BMXCall.getInstance(context).getCall(callGuid).process()` method. if you need additional call information like panel name, visitor image URL, ... -  use the optional callback parameter:
+```
+BMXCall.getInstance(this).getCall(guid!!).process(object : CallDetailsLoadedListener {
+    override fun onCallDetailsLoaded(details: CallDetails) {
+        // ...
+    }
+})
+```
+
+
+4. Notify the SDK on a new FCM token<BR/>
+_(Optional. In a case, you use FCM to deliver call statuses directly from the ButterflyMX server instead of Web Sockets)_ <BR/>
 
 Modify the class that extends FirebaseMessagingService, add lines inside `onNewToken(token: String?)` function:
 ```
@@ -47,7 +61,7 @@ override fun onNewToken(token: String?) {
 }
 ```
 
-## Working with the SDK
+## Usage
 
 ### Configure SDK
 You can change the default SDK configurations, check an example below:
