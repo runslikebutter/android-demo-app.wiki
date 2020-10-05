@@ -35,13 +35,14 @@ implementation 'com.butterflymx.sdk.call:sdk-call:1.1.92@arr'
 <service android:name="com.butterflymx.sdk.call.AppService" android:stopWithTask="true" />
 ```
 
-3. Notify the SDK on a new FCM token
-_(Optional. In a case, if you use FCM to deliver ButterflyMX call statuses)_ 
+3. Notify the SDK on a new FCM token<BR/>
+_(Optional. In a case, if you use FCM to deliver ButterflyMX call statuses)_ <BR/>
+
 Modify the class that extends FirebaseMessagingService, add lines inside `onNewToken(token: String?)` function:
 ```
 override fun onNewToken(token: String?) {
-    if (ButterflyMxApp.getInstance(this).isAuthorized())
-        ButterflyMxApp.getInstance(this).registerCloudMessaging(token)
+    if (BMXCore.getInstance(this).isAuthorized())
+        BMXCore.getInstance(this).registerCloudMessaging(token)
     ...
 }
 ```
