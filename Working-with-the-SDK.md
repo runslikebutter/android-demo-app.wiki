@@ -36,7 +36,7 @@ implementation 'com.butterflymx.sdk.call:sdk-call:1.1.92@arr'
 ```
 
 3. Notify the SDK on a new FCM token<BR/>
-_(Optional. In a case, if you use FCM to deliver ButterflyMX call statuses)_ <BR/>
+_(Optional. In a case you use FCM to deliver ButterflyMX call statuses)_ <BR/>
 
 Modify the class that extends FirebaseMessagingService, add lines inside `onNewToken(token: String?)` function:
 ```
