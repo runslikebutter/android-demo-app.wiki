@@ -1,5 +1,7 @@
 ButterflyMX SDK enables Android apps to receive video calls from ButterflyMX intercom system and open the door.
-<br>
+<br/><br/>
+_Note: our SDK supports x86 and x86_64 processor architectures, so to optimize your app final size please use [Android App Bundles](https://developer.android.com/guide/app-bundle)._
+
 ## Prerequisites
 Before you install the SDK you need to get `ClientID`, `SecretID` and `Redirect URI` from the ButteflyMX development team.
 
@@ -151,33 +153,33 @@ BMXCore.getInstance(context).signOut()
 ### Register for new call statuses
 ```
 BMXCall.getInstance(this).events.register(object : CallStateListener {
-            override fun onCallState(state: CallState, call: Call) {
-                Log.i("CallState", "New call status: $state, call GUID: ${call.guid})")
-                when(state){
-                    CallState.NEW -> {
-                       // you have a new incoming call
-                    }
-                    CallState.ACCEPTED_ON_ANOTHER_DEVICE -> {
-                        // the call has been answered on another device
-                    }
-                    CallState.ACCEPTED -> {
-                        // the call has been accepted
-                    }
-                    CallState.END -> {
-                        // Call has been ended, so you can close the call screen
-                    }
-                }
+    override fun onCallState(state: CallState, call: Call) {
+        Log.i("CallState", "New call status: $state, call GUID: ${call.guid})")
+        when(state){
+            CallState.NEW -> {
+                // you have a new incoming call
             }
-        })
+            CallState.ACCEPTED_ON_ANOTHER_DEVICE -> {
+                // the call has been answered on another device
+            }
+            CallState.ACCEPTED -> {
+                // the call has been accepted
+            }
+            CallState.END -> {
+                // Call has been ended, so you can close the call screen
+            }
+        }
+    }
+})
 ```
 
 ### Video call
 
 _Note: SDK needs Camera and Microphone permissions for video calls, so [Request App Permissions](https://developer.android.com/training/permissions/requesting)._
 
-To preview a call use the function 
+To preview a call use the function:
 ```
-Call.preview(incomingSV: SurfaceView, outgoingSV: SurfaceView, listener : CallStateListener)
+Call.preview(incomingSV: SurfaceView, outgoingSV: SurfaceView)
 ```
 An incoming video will be shown on `incomingSV`.  
 To get a Call object use `getCall(callGuid: String)` function.  
@@ -194,3 +196,4 @@ mCall.preview(mVideoViewIncoming!!, mVideoViewOutgoing!!)
 <br>To switch a microphone use `Call.muteMic(true/false)`. 
 <br>To switch a speakerphone use `Call.enableSpeaker(true/false)`. 
 <br>To enable a camera use `Call.enableCamera(true/false)`. 
+<br>To get call details(panel name, preview image, ...) use the `Call.getDetails()` method. It could return null if it has not loaded yet. To guaranteed get it add the callback parameter when you use the `Call.process(callBack)` method.
