@@ -1,4 +1,4 @@
-ButterflyMX SDK enables Android apps to receive video calls from ButterflyMX intercom system and open the door.
+With ButterflyMX SDK your Android apps can receive video calls from ButterflyMX intercom system and open the door.
 <br/><br/>
 _Note: our SDK supports x86 and x86_64 processor architectures, so to optimize your app final size please use [Android App Bundles](https://developer.android.com/guide/app-bundle)._
 
@@ -37,7 +37,7 @@ implementation 'com.butterflymx.sdk.call:sdk-call:1.1.92@arr'
 <service android:name="com.butterflymx.sdk.call.AppService" android:stopWithTask="true" />
 ```
 
-3. Notify the SDK about every new ButterflyMX call status
+3. Notify the SDK about new ButterflyMX call status
 
 The ButterflyMX server will notify your system about every new call status via Web Socket. You need to deliver this information to your Android app ( e.g. using FCM or some another way) and notify the SDK about it.
 
@@ -96,7 +96,7 @@ BMXCore.getInstance(this).setConfig(config)
 ```
 
 #### Your own oAuth implementation
-After you get an access token and a refresh token, provide them to SDK:
+After successful oAuth authorization you will get an access token and a refresh token, provide them to SDK:
 ```
 BMXCore.getInstance(this).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"), object : RequestCallBack {
             override fun onSuccess() {
@@ -175,7 +175,7 @@ BMXCall.getInstance(this).events.register(object : CallStateListener {
 
 ### Video call
 
-_Note: SDK needs Camera and Microphone permissions for video calls, so [Request App Permissions](https://developer.android.com/training/permissions/requesting)._
+_Note: SDK needs Camera and Microphone permissions for video calls, so [Request App Permissions](https://developer.android.com/training/permissions/requesting). We recommend requesting the permissions after successful OAuth authorization._
 
 To preview a call use the function:
 ```
