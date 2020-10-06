@@ -179,7 +179,7 @@ _Note: SDK needs Camera and Microphone permissions for video calls, so [Request 
 
 To preview a call use the function:
 ```
-Call.preview(incomingSV: SurfaceView, outgoingSV: SurfaceView)
+Call.preview(incomingSurfaceView: SurfaceView, outgoingSurfaceView: SurfaceView)
 ```
 An incoming video will be shown on `incomingSV`.  
 To get a Call object use `getCall(callGuid: String)` function.  
