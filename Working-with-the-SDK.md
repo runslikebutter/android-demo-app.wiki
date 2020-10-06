@@ -190,7 +190,6 @@ mCall.preview(mVideoViewIncoming!!, mVideoViewOutgoing!!)
 ```
 
 <br>To answer use `Call.answer()`. 
-**You cannot open the door or enable camera/mic/speaker before answer the call.**
 <br>To hang up use `Call.hangUp()`. 
 <br>To open the door use `Call.openDoor()`. 
 <br>To switch a microphone use `Call.muteMic(true/false)`. 
