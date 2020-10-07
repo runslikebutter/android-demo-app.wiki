@@ -209,7 +209,7 @@ BMXCall.getInstance(context).events.register(object : CallStateListener {
         Log.i("CallState", "New call status: $state, call GUID: ${call.guid})")
         when(state){
             CallState.NEW -> {
-                // show notification
+                // show an incoming call notification
             }
             CallState.ACCEPTED_ON_ANOTHER_DEVICE -> {
                 // hide incoming call notification and show a new one to inform the user about answered call on another device
