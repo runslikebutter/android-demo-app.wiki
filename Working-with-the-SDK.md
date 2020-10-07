@@ -166,7 +166,14 @@ To finish the current user session call the `signOut()` method of Core SDK.
 BMXCore.getInstance(context).signOut()
 ```
 
-### 4. Register for new call statuses
+### 5. Request the permissions
+
+SDK needs Camera and Microphone permissions for video calls, so [Request App Permissions](https://developer.android.com/training/permissions/requesting). We recommend requesting the permissions after successful OAuth authorization.
+
+_Note: Without these permissions SDK will continue to work, you could receive a call, see a call preview image, incoming video, but you cannot enable your camera or microphone, you cannot also hear a visitor from the panel side. For the best practice and better user experience request these permissions and explain please its value for the user._
+
+
+### 6. Register for new call statuses
 
 SDK will notify you about new call statuses, there are the following statuses:
 <table style="width:100%">
