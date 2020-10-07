@@ -159,7 +159,7 @@ SDK will automatically handle access token refresh, no matter you have used our`
 
 **Sign out** 
 
-To finish the current user session call `signOut()` method of Core SDK.
+To finish the current user session call the `signOut()` method of Core SDK.
 ```
 BMXCore.getInstance(context).signOut()
 ```
