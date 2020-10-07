@@ -2,11 +2,12 @@ With ButterflyMX SDK your Android apps can receive video calls from ButterflyMX 
 <br/><br/>
 _Note: our SDK supports x86 and x86_64 processor architectures, so to optimize your app final size please use [Android App Bundles](https://developer.android.com/guide/app-bundle)._
 
-## Prerequisites
+# Prerequisites
 Before you install the SDK you need to get `ClientID`, `SecretID` and `Redirect URI` from the ButteflyMX development team.
 
-## Getting Started
-1. In Android Studio, add the SDK dependency to your app-level build.gradle file:  
+# Getting Started
+### 1. Add dependencies
+In Android Studio, add the SDK dependency to your app-level build.gradle file:  
 ```
 dependencies {
   ...
@@ -19,8 +20,8 @@ kapt ‘com.google.dagger:dagger-compiler:2.16’
 implementation 'com.butterflymx:sdk-core:1.1.8@arr'
 implementation 'com.butterflymx.sdk.call:sdk-call:1.1.93@arr'
 ```
-
-2. Add the following to your app's manifest:
+### 2. Modify Manifest.xml
+Add the following to your app's manifest:
 * Permissions:  
 ```
 <uses-permission android:name="android.permission.INTERNET" /> 
@@ -36,6 +37,142 @@ implementation 'com.butterflymx.sdk.call:sdk-call:1.1.93@arr'
 ```
 <service android:name="com.butterflymx.sdk.call.AppService" android:stopWithTask="true" />
 ```
+### 3. Configure SDK
+(Optional) You can change the default SDK configurations, set it before any SDK interactions (e.g. inside custom `Application` class `onCreate()` method) check an example below.
+```
+class App : Application() {
+
+    override fun onCreate() {
+        // ...
+        val config = BMXConfig.Builder()
+                .setEndpointType(EndpointType.PROD)
+                .setAuthConfig(clientId, secret)
+                .enableDefaultLogger(false)
+                .setLogger(CustomLogger())
+                .build()
+        BMXCore.getInstance(this).setConfig(config)
+    }
+}
+
+```
+
+
+
+
+
+### 4. Authorization
+ButterflyMX system uses oAuth2 authorization process, you can implement this process by your self or SDK could help you with it.
+
+First of all you need to provide the Client ID and Secret to SDK, there are 2 ways to do it:
+* Open your /app/res/values/strings.xml file and add the following:
+```
+<string name="butterflymx_client_id">[CLIENT_ID]</string>
+<string name="butterflymx_secret_id">[SECRET]</string>
+```
+* Or provide them via configurtions:
+```
+val config = BMXConfig.Builder()
+                .setAuthConfig("CLIENT_ID", "SECRET")
+                .build()
+BMXCore.getInstance(this).setConfig(config)
+```
+**Use SDK for oAuth authorization**
+1. Integrate additional SDK
+In your project, open your_app > Gradle Scripts > build.gradle (Module: app) and add the following:
+* `dependencies` section `implementation 'net.openid:appauth:0.7.1'`
+* `defaultConfig` section
+```
+android.defaultConfig.manifestPlaceholders = [
+     'appAuthRedirectScheme': 'YOUR_AUTH_REDIRECT_SCHEME'
+]
+```
+_The Auth redirect scheme will be `com.butterflymx.oauth` for `com.butterflymx.oauth://oauth` redirect URI._
+
+2. Register `AuthorizationListener` (Optional):
+```
+BMXCore.getInstance(this).events.register(object : AuthorizationListener {
+    override fun onSuccess() {
+        Log.d("AuthorizationListener", "authorization completed")
+    }
+
+    override fun onFailure(e: Exception) {
+        Log.e("AuthorizationListener", "authorization fail with error: ${e.message}")
+    }
+})
+```
+3. Start an intent(provided by SDK) for oAuth authorization:
+```
+val oAuthIntent = BMXCore.getInstance(this).getAuthorizationRequestIntent("YOUR_AUTH_REDIRECT_URI")
+startActivityForResult(oAuthIntent, REQUEST_CODE)
+```
+4. Ovveride `onActivityResult` method and pass the authorization results to `processAuthorizationResponse()` SDK method:
+```
+private val REQUEST_CODE = 345;
+// ...
+override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+    if (requestCode == REQUEST_CODE && data != null) {
+        BMXCore.getInstance(context).processAuthorizationResponse(data)
+    } 
+}
+```
+
+**Your own oAuth implementation**
+In a case, you have your own oAuth implementation you will get an access token and a refresh token as a result of successful oAuth authorization, provide them to SDK:
+```
+BMXCore.getInstance(context).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"), object : RequestCallBack {
+            override fun onSuccess() {
+                ...
+            }
+
+            override fun onFailure(e: Exception) {
+                ...
+            }
+        })
+```
+
+#### Use SDK for oAuth authorization
+1. Integrate additional SDK
+In your project, open your_app > Gradle Scripts > build.gradle (Module: app) and add the following:
+* `dependencies` section `implementation 'net.openid:appauth:0.7.1'`
+* `defaultConfig` section
+```
+android.defaultConfig.manifestPlaceholders = [
+     'appAuthRedirectScheme': 'YOUR_AUTH_REDIRECT_SCHEME'
+]
+```
+_The Auth redirect scheme will be `com.butterflymx.oauth` for `com.butterflymx.oauth://oauth` redirect URI._
+
+2. Register `AuthorizationListener` (Optional):
+```
+BMXCore.getInstance(this).events.register(object : AuthorizationListener {
+    override fun onSuccess() {
+        Log.d("AuthorizationListener", "authorization completed")
+    }
+
+    override fun onFailure(e: Exception) {
+        Log.e("AuthorizationListener", "authorization fail with error: ${e.message}")
+    }
+})
+```
+3. Start an intent(provided by SDK) for oAuth authorization:
+```
+val oAuthIntent = BMXCore.getInstance(this).getAuthorizationRequestIntent("YOUR_AUTH_REDIRECT_URI")
+startActivityForResult(oAuthIntent, REQUEST_CODE)
+```
+4. In your `onActivityResult` method, call `processAuthorizationResponse()` to pass the authorization results:
+```
+if (requestCode == REQUEST_CODE) {
+    BMXCore.getInstance(this).processAuthorizationResponse(data!!)
+} 
+```
+
+### Sign out
+```
+BMXCore.getInstance(context).signOut()
+
+
+
+
 
 3. Notify the SDK about new ButterflyMX call status
 
