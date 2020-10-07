@@ -183,7 +183,7 @@ SDK will notify you about new call statuses, there are the following statuses:
   </tr>
   <tr>
     <td>NEW</td>
-    <td>One of the panels is calling you. Inform a user about a new call, we recommend to show a [notification](https://developer.android.com/training/notify-user/build-notification#urgent-message). Optionally, you can provide a [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean)), it could be the same call activity as you use to show call preview, incomin video, ... .</td>
+    <td>One of the panels is calling you. Inform a user about a new call, we recommend to show a notification^. Optionally, you can provide a full-screen intent^^, it could be the same call activity as you use to show call preview, incomin video, ... .</td>
   </tr>
  <tr>
     <td>ACCEPTED_ON_ANOTHER_DEVICE</td>
@@ -199,6 +199,9 @@ SDK will notify you about new call statuses, there are the following statuses:
     <td>The call has been ended, hide incoming call notification or finish the incoming call activity. We recommend showing a missed call notification in case the user did not react on the call.</td>
  </tr>
 </table>
+
+_^  [notification](https://developer.android.com/training/notify-user/build-notification#urgent-message)_    
+_^^  [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean))_
 
 Several panels could call one user at the same time, so to identify each call please use its GUID.
 To get the call GUID please use an object of the `Call` class provided with the new status. The object also provides the call information like  
