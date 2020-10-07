@@ -142,11 +142,11 @@ In a case, you have your own OAuth implementation you will get an access token a
 ```
 BMXCore.getInstance(context).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"), object : RequestCallBack {
             override fun onSuccess() {
-                ...
+                // You have successfully finished authorization
             }
 
             override fun onFailure(e: Exception) {
-                ...
+                // There are some problems with the authorization process, please check your tokens and the exception message.
             }
         })
 ```
