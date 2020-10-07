@@ -94,7 +94,7 @@ First of all you need to provide the Client ID and Secret to SDK, there are 2 wa
 val config = BMXConfig.Builder()
                 .setAuthConfig("CLIENT_ID", "SECRET")
                 .build()
-BMXCore.getInstance(this).setConfig(config)
+BMXCore.getInstance(context).setConfig(config)
 ```
 **Use SDK for OAuth authorization**
 1. Integrate additional SDK
@@ -124,7 +124,7 @@ BMXCore.getInstance(context).events.register(object : AuthorizationListener {
 ```
 private val REQUEST_CODE = 345;
 // ...
-val oAuthIntent = BMXCore.getInstance(this).getAuthorizationRequestIntent("YOUR_AUTH_REDIRECT_URI")
+val oAuthIntent = BMXCore.getInstance(context).getAuthorizationRequestIntent("YOUR_AUTH_REDIRECT_URI")
 startActivityForResult(oAuthIntent, REQUEST_CODE)
 ```
 4. Ovveride `onActivityResult` method and pass the authorization results to `processAuthorizationResponse()` SDK method:
@@ -166,7 +166,43 @@ To finish the current user session call the `signOut()` method of Core SDK.
 BMXCore.getInstance(context).signOut()
 ```
 
+### 4. Register for new call statuses
 
+SDK will notify you about new call statuses, there are the following statuses:
+<table style="width:100%">
+  <tr>
+    <th>Call Status</th>
+    <th>Description</th> 
+  </tr>
+  <tr>
+    <td>New</td>
+    <td>One of the panels is calling you. Inform a user about a new call, we recommend to show a notification. Optionally, you can provide a [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean)), it could be the same call activity as you use to show call preview, incomin video, ... .</td>
+  </tr>
+</table>
+
+To get the call GUID please use an object of the `Call` class provided with the new status. The object also provides the call information like  
+
+```
+BMXCall.getInstance(context).events.register(object : CallStateListener {
+    override fun onCallState(state: CallState, call: Call) {
+        Log.i("CallState", "New call status: $state, call GUID: ${call.guid})")
+        when(state){
+            CallState.NEW -> {
+                // you have a new incoming call
+            }
+            CallState.ACCEPTED_ON_ANOTHER_DEVICE -> {
+                // the call has been answered on another device
+            }
+            CallState.ACCEPTED -> {
+                // the call has been accepted
+            }
+            CallState.END -> {
+                // Call has been ended, so you can close the call screen
+            }
+        }
+    }
+})
+```
 
 
 3. Notify the SDK about new ButterflyMX call status
@@ -175,24 +211,11 @@ The ButterflyMX server will notify your system about every new call status via [
 
 For this purpose use `BMXCall.getInstance(context).getCall(callGuid).process()` method. if you need additional call information like panel name, visitor image URL, ... -  use the optional callback parameter:
 ```
-BMXCall.getInstance(this).getCall(guid!!).process(object : CallDetailsLoadedListener {
+BMXCall.getInstance(context).getCall(guid).process(object : CallDetailsLoadedListener {
     override fun onCallDetailsLoaded(details: CallDetails) {
         // ...
     }
 })
-```
-
-
-4. Notify the SDK on a new FCM token<BR/>
-_(Optional. In a case, you use FCM to deliver call statuses directly from the ButterflyMX server instead of Webhook)_ <BR/>
-
-Modify the class that extends FirebaseMessagingService, add lines inside `onNewToken(token: String?)` function:
-```
-override fun onNewToken(token: String?) {
-    if (BMXCore.getInstance(this).isAuthorized())
-        BMXCore.getInstance(this).registerCloudMessaging(token)
-    ...
-}
 ```
 
 ## Usage
@@ -206,7 +229,7 @@ val config = BMXConfig.Builder()
                 .enableDefaultLogger(false)
                 .setLogger(CustomLogger())
                 .build()
-BMXCore.getInstance(this).setConfig(config)
+BMXCore.getInstance(context).setConfig(config)
 ```
 _Note: Set it before any SDK interactions (e.g. inside `Application.onCreate()` method)._
 
