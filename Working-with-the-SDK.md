@@ -182,11 +182,25 @@ SDK will notify you about new call statuses, there are the following statuses:
     <th>Description</th> 
   </tr>
   <tr>
-    <td>New</td>
+    <td>NEW</td>
     <td>One of the panels is calling you. Inform a user about a new call, we recommend to show a notification. Optionally, you can provide a [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent%28android.app.PendingIntent,%20boolean%29), it could be the same call activity as you use to show call preview, incomin video, ... .</td>
   </tr>
+ <tr>
+    <td>ACCEPTED_ON_ANOTHER_DEVICE</td>
+    <td>The call has been already answered on another device using the same user account. Hide please the incoming call notification (or finish an activity) and notify the user that the call was answered on another device (e.g. create a new notification).</td>
+ </tr>
+
+ <tr>
+    <td>ACCEPTED</td>
+    <td>The call has been accepted by the current user. It is a good time to start the timer if you have it on your UI.</td>
+ </tr>
+ <tr>
+    <td>END</td>
+    <td>The call has been ended, hide incoming call notification or finish the incoming call activity. We recommend showing a missed call notification in case the user did not react on the call.</td>
+ </tr>
 </table>
 
+Several panels could call one user at the same time, so to identify each call please use its GUID.
 To get the call GUID please use an object of the `Call` class provided with the new status. The object also provides the call information like  
 
 ```
@@ -195,16 +209,16 @@ BMXCall.getInstance(context).events.register(object : CallStateListener {
         Log.i("CallState", "New call status: $state, call GUID: ${call.guid})")
         when(state){
             CallState.NEW -> {
-                // you have a new incoming call
+                // show notification
             }
             CallState.ACCEPTED_ON_ANOTHER_DEVICE -> {
-                // the call has been answered on another device
+                // hide incoming call notification and show a new one to inform the user about answered call on another device
             }
             CallState.ACCEPTED -> {
-                // the call has been accepted
+                // start the UI timer
             }
             CallState.END -> {
-                // Call has been ended, so you can close the call screen
+                // Hide incoming call notification (or close incoming call screen). If user didnt react on the call - show missed call notification
             }
         }
     }
