@@ -81,7 +81,7 @@ class CustomApp : Application() {
 
 
 ### 4. Authorization
-ButterflyMX system uses oAuth2 authorization process, you can implement this process by your self or SDK could help you with it.
+ButterflyMX system uses OAuth2 authorization process, you can implement this process by your self or SDK could help you with it.
 
 First of all you need to provide the Client ID and Secret to SDK, there are 2 ways to do it:
 * Open your /app/res/values/strings.xml file and add the following:
@@ -96,7 +96,7 @@ val config = BMXConfig.Builder()
                 .build()
 BMXCore.getInstance(this).setConfig(config)
 ```
-**Use SDK for oAuth authorization**
+**Use SDK for OAuth authorization**
 1. Integrate additional SDK
 In your project, open your_app > Gradle Scripts > build.gradle (Module: app) and add the following:
 * `dependencies` section `implementation 'net.openid:appauth:0.7.1'`
@@ -120,7 +120,7 @@ BMXCore.getInstance(context).events.register(object : AuthorizationListener {
     }
 })
 ```
-3. Start an intent(provided by SDK) for oAuth authorization:
+3. Start an intent(provided by SDK) for OAuth authorization:
 ```
 val oAuthIntent = BMXCore.getInstance(this).getAuthorizationRequestIntent("YOUR_AUTH_REDIRECT_URI")
 startActivityForResult(oAuthIntent, REQUEST_CODE)
@@ -136,8 +136,9 @@ override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) 
 }
 ```
 
-**Your own oAuth implementation**
-In a case, you have your own oAuth implementation you will get an access token and a refresh token as a result of successful oAuth authorization, provide them to SDK:
+**Your own OAuth implementation**
+
+In a case, you have your own OAuth implementation you will get an access token and a refresh token as a result of successful OAuth authorization, provide them to SDK:
 ```
 BMXCore.getInstance(context).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"), object : RequestCallBack {
             override fun onSuccess() {
@@ -149,47 +150,19 @@ BMXCore.getInstance(context).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"
             }
         })
 ```
+**Token Expiration**
 
-#### Use SDK for oAuth authorization
-1. Integrate additional SDK
-In your project, open your_app > Gradle Scripts > build.gradle (Module: app) and add the following:
-* `dependencies` section `implementation 'net.openid:appauth:0.7.1'`
-* `defaultConfig` section
-```
-android.defaultConfig.manifestPlaceholders = [
-     'appAuthRedirectScheme': 'YOUR_AUTH_REDIRECT_SCHEME'
-]
-```
-_The Auth redirect scheme will be `com.butterflymx.oauth` for `com.butterflymx.oauth://oauth` redirect URI._
 
-2. Register `AuthorizationListener` (Optional):
-```
-BMXCore.getInstance(this).events.register(object : AuthorizationListener {
-    override fun onSuccess() {
-        Log.d("AuthorizationListener", "authorization completed")
-    }
+SDK will automatically handle access token refresh, no matter you have used our`s or your`s OAuth implementation.
 
-    override fun onFailure(e: Exception) {
-        Log.e("AuthorizationListener", "authorization fail with error: ${e.message}")
-    }
-})
-```
-3. Start an intent(provided by SDK) for oAuth authorization:
-```
-val oAuthIntent = BMXCore.getInstance(this).getAuthorizationRequestIntent("YOUR_AUTH_REDIRECT_URI")
-startActivityForResult(oAuthIntent, REQUEST_CODE)
-```
-4. In your `onActivityResult` method, call `processAuthorizationResponse()` to pass the authorization results:
-```
-if (requestCode == REQUEST_CODE) {
-    BMXCore.getInstance(this).processAuthorizationResponse(data!!)
-} 
-```
 
-### Sign out
+
+**Sign out** 
+
+To finish the current user session call `signOut()` method of Core SDK.
 ```
 BMXCore.getInstance(context).signOut()
-
+```
 
 
 
@@ -236,7 +209,7 @@ BMXCore.getInstance(this).setConfig(config)
 _Note: Set it before any SDK interactions (e.g. inside `Application.onCreate()` method)._
 
 ### Authorization
-ButterflyMX system uses oAuth2 authorization process, you can implement this process by your self or SDK could help you with it.
+ButterflyMX system uses OAuth2 authorization process, you can implement this process by your self or SDK could help you with it.
 
 First of all you need to provide the Client ID and Secret to SDK, there are 2 ways to do it:
 * Open your /app/res/values/strings.xml file and add the following:
@@ -252,8 +225,8 @@ val config = BMXConfig.Builder()
 BMXCore.getInstance(this).setConfig(config)
 ```
 
-#### Your own oAuth implementation
-After successful oAuth authorization you will get an access token and a refresh token, provide them to SDK:
+#### Your own OAuth implementation
+After successful OAuth authorization you will get an access token and a refresh token, provide them to SDK:
 ```
 BMXCore.getInstance(this).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"), object : RequestCallBack {
             override fun onSuccess() {
@@ -266,7 +239,7 @@ BMXCore.getInstance(this).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"), 
         })
 ```
 
-#### Use SDK for oAuth authorization
+#### Use SDK for OAuth authorization
 1. Integrate additional SDK
 In your project, open your_app > Gradle Scripts > build.gradle (Module: app) and add the following:
 * `dependencies` section `implementation 'net.openid:appauth:0.7.1'`
@@ -290,7 +263,7 @@ BMXCore.getInstance(this).events.register(object : AuthorizationListener {
     }
 })
 ```
-3. Start an intent(provided by SDK) for oAuth authorization:
+3. Start an intent(provided by SDK) for OAuth authorization:
 ```
 val oAuthIntent = BMXCore.getInstance(this).getAuthorizationRequestIntent("YOUR_AUTH_REDIRECT_URI")
 startActivityForResult(oAuthIntent, REQUEST_CODE)
