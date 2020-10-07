@@ -122,6 +122,8 @@ BMXCore.getInstance(context).events.register(object : AuthorizationListener {
 ```
 3. Start an intent(provided by SDK) for OAuth authorization:
 ```
+private val REQUEST_CODE = 345;
+// ...
 val oAuthIntent = BMXCore.getInstance(this).getAuthorizationRequestIntent("YOUR_AUTH_REDIRECT_URI")
 startActivityForResult(oAuthIntent, REQUEST_CODE)
 ```
