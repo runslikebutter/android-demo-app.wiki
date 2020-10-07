@@ -183,7 +183,7 @@ SDK will notify you about new call statuses, there are the following statuses:
   </tr>
   <tr>
     <td>New</td>
-    <td>One of the panels is calling you. Inform a user about a new call, we recommend to show a notification. Optionally, you can provide a [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean)), it could be the same call activity as you use to show call preview, incomin video, ... .</td>
+    <td>One of the panels is calling you. Inform a user about a new call, we recommend to show a notification. Optionally, you can provide a [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent%28android.app.PendingIntent,%20boolean%29), it could be the same call activity as you use to show call preview, incomin video, ... .</td>
   </tr>
 </table>
 
