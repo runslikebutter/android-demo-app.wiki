@@ -40,10 +40,9 @@ Add the following to your app's manifest:
 ### 3. Configure SDK
 (Optional) You can change the default SDK configurations, set it before any SDK interactions (e.g. inside custom `Application` class `onCreate()` method) check an example below.
 ```
-class App : Application() {
+class CustomApp : Application() {
 
     override fun onCreate() {
-        // ...
         val config = BMXConfig.Builder()
                 .setEndpointType(EndpointType.PROD)
                 .setAuthConfig(clientId, secret)
@@ -51,12 +50,33 @@ class App : Application() {
                 .setLogger(CustomLogger())
                 .build()
         BMXCore.getInstance(this).setConfig(config)
+        // ...
     }
 }
 
 ```
-
-
+<table style="width:100%">
+  <tr>
+    <th>Builder Method</th>
+    <th>Description</th> 
+  </tr>
+  <tr>
+    <td>setAuthConfig(String, String)</td>
+    <td>Set Client ID and Secret. By default value is read from Android Resources.</td>
+  </tr>
+ <tr>
+   <td>setEndpointType(EndpointType)</td>
+   <td>Set endpoint type, it could be: Production, Staging, Sandbox. By default it is Production.</td>
+ </tr>
+ <tr>
+  <td>enableDefaultLogger(Boolean)</td>
+  <td>SDK produces its own logs with the `ButterflyMX` tag. You can enable or disable it using this method. By default it enables.</td>
+ </tr>
+ <tr>
+   <td>setLogger(Logger)</td>
+   <td>Customize the logger to be used by SDK.</td>
+ </tr>
+</table>
 
 
 
@@ -90,7 +110,7 @@ _The Auth redirect scheme will be `com.butterflymx.oauth` for `com.butterflymx.o
 
 2. Register `AuthorizationListener` (Optional):
 ```
-BMXCore.getInstance(this).events.register(object : AuthorizationListener {
+BMXCore.getInstance(context).events.register(object : AuthorizationListener {
     override fun onSuccess() {
         Log.d("AuthorizationListener", "authorization completed")
     }
