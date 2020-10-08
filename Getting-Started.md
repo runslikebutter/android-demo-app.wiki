@@ -234,6 +234,14 @@ For this purpose use `BMXCall.getInstance(context).getCall("CALL_GUID").process(
 
 To get call details (panel name, preview image, etc.) add the optional callback parameter (an instance of `CallDetailsLoadedListener` class). This callback will provide an object of `CallDetails` class, the object contains all additional information about the call. We recommend using this information on notifications or incoming call screen.
 
+```
+BMXCall.getInstance(context).getCall("CALL_GUID").process(object : CallDetailsLoadedListener {
+    override fun onCallDetailsLoaded(details: CallDetails) {
+        Log.i(TAG, "The call with guid $guid was initiated from the panel ${details.panelName}")
+    }
+})
+```
+
 <table style="width:100%">
   <tr>
     <th>CallDetails fields</th>
@@ -257,13 +265,6 @@ To get call details (panel name, preview image, etc.) add the optional callback 
   </tr>
 </table>
 
-```
-BMXCall.getInstance(context).getCall("CALL_GUID").process(object : CallDetailsLoadedListener {
-    override fun onCallDetailsLoaded(details: CallDetails) {
-        Log.i(TAG, "The call with guid $guid was initiated from the panel ${details.panelName}")
-    }
-})
-```
 
 ### 7. Create an incoming call screen
 
