@@ -2,10 +2,9 @@ With ButterflyMX SDK your Android apps can receive video calls from ButterflyMX 
 <br/><br/>
 _Note: our SDK supports x86 and x86_64 processor architectures, so to optimize your app final size please use [Android App Bundles](https://developer.android.com/guide/app-bundle)._
 
-# Prerequisites
+### Prerequisites
 Before you install the SDK you need to get `ClientID`, `SecretID` and `Redirect URI` from the ButteflyMX development team.
 
-# Getting Started
 ### 1. Add dependencies
 In Android Studio, add the SDK dependency to your app-level build.gradle file:  
 ```
