@@ -226,7 +226,7 @@ BMXCall.getInstance(context).events.register(object : CallStateListener {
     }
 })
 ```
-### 6. Notify SDK about new call statuses
+### 7. Notify SDK about new call statuses
 
 The ButterflyMX server will notify your system about every new call status via [tenant level webhook](https://apidocs.butterflymx.com/core/v3/test/index.html#tenants-integrations) or [building level webhook](https://apidocs.butterflymx.com/core/v3/test/index.html#buildings-integrations). You need to deliver this information to your Android app ( e.g. using FCM or some another way) and notify the SDK about it.
 
@@ -266,7 +266,7 @@ BMXCall.getInstance(context).getCall("CALL_GUID").process(object : CallDetailsLo
 </table>
 
 
-### 7. Create an incoming call screen
+### 8. Create an incoming call screen
 
 ButterflyMX SDK allows your app to have 2-way video communication with our smart intercom. So you need to create UI to show incoming and outgoing video. We recommend creating an incoming call activity, show it after a user has reacted to an incoming call notification, or use it as [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean)) for the incoming notification.
 
