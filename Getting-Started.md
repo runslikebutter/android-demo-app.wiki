@@ -268,6 +268,145 @@ BMXCall.getInstance(context).getCall("CALL_GUID").process(object : CallDetailsLo
 
 ### 7. Create an incoming call screen
 
+ButterflyMX SDK allows your app to have 2-way video communication with our smart intercom. So you need to create UI to show incoming and outgoing video. We recommend creating an incoming call activity, show it after a user has reacted to an incoming call notification, or use it as [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean)) for the incoming notification.
+
+1. Place 2 `SurfaceView` elements on your activity layout XML file `custom_call_activity_layot.xml`.
+```
+ <SurfaceView
+        android:id="@+id/incoming_video_surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+ <SurfaceView
+        android:id="@+id/outgoing_video_surface"
+        android:layout_width="80dp"
+        android:layout_height="100dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:visibility="invisible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+```
+
+2. Provide your `SurfaceView` objects to the SDK using the `preview` method of the instance of the `Call` class. For example, you can do it inside the `onCreate` method of the activity.
+To get an instance of the `Call` class use `getCall("CALL_GUID")` method of the Call SDK. You will need this instance to do all actions with the call, so you can reuse it or get an instance before every interaction.
+
+```
+import com.butterflymx.sdk.call.interfaces.Call
+...
+class CustomIncomingCallActivity : AppCompatActivity() {
+    private var mCall: Call? = null
+    private var mVideoViewIncoming: SurfaceView? = null
+    private var mVideoViewOutgoing: SurfaceView? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        // ...
+        // get Call object
+        mCall = BMXCall.getInstance(this@CallActivity).getCall(intent.getStringExtra("call_guid"))
+        // Provide your SurfaceView objects to the SDK
+        mVideoIncoming = findViewById(R.id.incoming_video_surface)
+        mVideoOutgoing = findViewById(R.id.outgoing_video_surface)
+        mCall?.preview(mVideoViewIncoming!!, mVideoViewOutgoing!!)
+    }
+    
+    override fun onDestroy() {
+        // We recommend to hangUp the call for a case the user close the activity without any interaction
+        mCall?.hangUp()
+        // ...
+    }
+}
+```
+To implement other call experiences use an instance of `Call` class.
+<table style="width:100%">
+  <tr>
+    <th>Call class methonds</th>
+    <th>Description</th> 
+  </tr>
+  <tr>
+    <td>preview(SurfaceView, SurfaceView)</td>
+    <td>Preview the call, will show incoming video with muted sound</td> 
+  </tr>
+  <tr>
+    <td>answer()</td>
+    <td>Answer incoming call</td> 
+  </tr>
+  <tr>
+    <td>hangUp()</td>
+    <td>Finish the call</td> 
+  </tr>
+  <tr>
+    <td>openDoor()</td>
+    <td>Open the door</td> 
+  </tr>
+  <tr>
+    <td>enableCamera(Boolean)</td>
+    <td>Enable/Disable the current user device camera. Disabled by default</td> 
+  </tr>
+   <tr>
+    <td>enableSpeaker(Boolean)</td>
+    <td></td> 
+  </tr>
+  <tr>
+    <td>muteMic(Boolean)</td>
+    <td></td> 
+  </tr>
+  <tr>
+    <td>getGuid()</td>
+    <td>Returns the call GUID</td> 
+  </tr>
+  <tr>
+    <td>getState()</td>
+    <td>Returns the current call state (NEW, ACCEPTED_ON_ANOTHER_DEVICE, ACCEPTED, END)</td> 
+  </tr>
+  <tr>
+    <td>process()</td>
+    <td>SDK will sync call status with the server</td> 
+  </tr>
+  <tr>
+    <td>process(CallDetailsLoadedListener?)</td>
+    <td>SDK will sync call status with the server. Add listener as the parameter in case you need panel parameters (name, id, lastVisitorImage) for the current call, this params will be loaded asynchronously</td> 
+  </tr>
+  <tr>
+    <td>getDetails()</td>
+    <td>Returns the object that contains the current call details (e.g. panel name, preview image, visitor type ...). Returns Null if it has not loaded yet. To get it guaranteed add the callback param when you use process(CallDetailsLoadedListener?) method</td> 
+  </tr>
+</table>
+
+3. Register call state listener inside the activity
+You need to finish the activity when the call ends, so register a [call state listener](https://github.com/runslikebutter/android-demo-app/wiki/Getting-Started/_edit#6-register-for-new-call-statuses) for your activity.
+```
+class CustomIncomingCallActivity : AppCompatActivity(), CallStateListener {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        BMXCall.getInstance(this).events.register(this)
+        // ...
+    }
+
+    // ...
+
+   override fun onCallState(state: CallState, call: Call) {
+        when (state) {
+            CallState.END, CallState.ACCEPTED_ON_ANOTHER_DEVICE -> {
+                finish() // finish the activity
+            }
+            CallState.ACCEPTED -> {
+                // Optionally update your UI and show a call timer
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        // ...
+        BMXCall.getInstance(this).events.remove(this)
+    }
+}
+```
+
+
 
 
 ### Video call
