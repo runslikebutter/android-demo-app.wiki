@@ -204,7 +204,7 @@ _^  [notification](https://developer.android.com/training/notify-user/build-noti
 _^^  [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean))_
 
 Several panels could call one user at the same time, so to identify each call please use its GUID.
-To get the call GUID please use an object of the `Call` class provided with the new status. The object also provides the call information like  
+To get the call GUID please use an object of the `Call` class provided with the new status. Use the method 'process(CallDetailsLoadedListener)' of the same object with the callback parameter to get call details like panel name, preview image and etc (you will find more description on the next step).
 
 ```
 BMXCall.getInstance(context).events.register(object : CallStateListener {
@@ -227,130 +227,48 @@ BMXCall.getInstance(context).events.register(object : CallStateListener {
     }
 })
 ```
-
-
-3. Notify the SDK about new ButterflyMX call status
+### 6. Notify SDK about new call statuses
 
 The ButterflyMX server will notify your system about every new call status via [tenant level webhook](https://apidocs.butterflymx.com/core/v3/test/index.html#tenants-integrations) or [building level webhook](https://apidocs.butterflymx.com/core/v3/test/index.html#buildings-integrations). You need to deliver this information to your Android app ( e.g. using FCM or some another way) and notify the SDK about it.
 
-For this purpose use `BMXCall.getInstance(context).getCall(callGuid).process()` method. if you need additional call information like panel name, visitor image URL, ... -  use the optional callback parameter:
+For this purpose use `BMXCall.getInstance(context).getCall("CALL_GUID").process()` method. 
+
+To get call details (panel name, preview image, etc.) add the optional callback parameter (an instance of `CallDetailsLoadedListener` class). This callback will provide an object of `CallDetails` class, the object contains all additional information about the call. We recommend using this information on notifications or incoming call screen.
+
+<table style="width:100%">
+  <tr>
+    <th>CallDetails fields</th>
+    <th>Description</th> 
+  </tr>
+  <tr>
+    <td>previewImageUrl</td>
+    <td>Call preview image URL </td> 
+  </tr>
+  <tr>
+    <td>notificationType</td>
+    <td>Visitor type (could be visitor or delivery</td> 
+  </tr>
+  <tr>
+    <td>panelName</td>
+    <td>Name of the panel which has called to you</td> 
+  </tr>
+  <tr>
+    <td>panelId</td>
+    <td>Panel ID which has called to you</td> 
+  </tr>
+</table>
+
 ```
-BMXCall.getInstance(context).getCall(guid).process(object : CallDetailsLoadedListener {
+BMXCall.getInstance(context).getCall("CALL_GUID").process(object : CallDetailsLoadedListener {
     override fun onCallDetailsLoaded(details: CallDetails) {
-        // ...
+        Log.i(TAG, "The call with guid $guid was initiated from the panel ${details.panelName}")
     }
 })
 ```
 
-## Usage
+### 7. Create an incoming call screen
 
-### Configure SDK
-You can change the default SDK configurations, check an example below:
-```
-val config = BMXConfig.Builder()
-                .setEndpointType(EndpointType.PROD)
-                .setAuthConfig(clientId, secret)
-                .enableDefaultLogger(false)
-                .setLogger(CustomLogger())
-                .build()
-BMXCore.getInstance(context).setConfig(config)
-```
-_Note: Set it before any SDK interactions (e.g. inside `Application.onCreate()` method)._
 
-### Authorization
-ButterflyMX system uses OAuth2 authorization process, you can implement this process by your self or SDK could help you with it.
-
-First of all you need to provide the Client ID and Secret to SDK, there are 2 ways to do it:
-* Open your /app/res/values/strings.xml file and add the following:
-```
-<string name="butterflymx_client_id">[CLIENT_ID]</string>
-<string name="butterflymx_secret_id">[SECRET]</string>
-```
-* Or provide them directly to SDK:
-```
-val config = BMXConfig.Builder()
-                .setAuthConfig("CLIENT_ID", "SECRET")
-                .build()
-BMXCore.getInstance(this).setConfig(config)
-```
-
-#### Your own OAuth implementation
-After successful OAuth authorization you will get an access token and a refresh token, provide them to SDK:
-```
-BMXCore.getInstance(this).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"), object : RequestCallBack {
-            override fun onSuccess() {
-                ...
-            }
-
-            override fun onFailure(e: Exception) {
-                ...
-            }
-        })
-```
-
-#### Use SDK for OAuth authorization
-1. Integrate additional SDK
-In your project, open your_app > Gradle Scripts > build.gradle (Module: app) and add the following:
-* `dependencies` section `implementation 'net.openid:appauth:0.7.1'`
-* `defaultConfig` section
-```
-android.defaultConfig.manifestPlaceholders = [
-     'appAuthRedirectScheme': 'YOUR_AUTH_REDIRECT_SCHEME'
-]
-```
-_The Auth redirect scheme will be `com.butterflymx.oauth` for `com.butterflymx.oauth://oauth` redirect URI._
-
-2. Register `AuthorizationListener` (Optional):
-```
-BMXCore.getInstance(this).events.register(object : AuthorizationListener {
-    override fun onSuccess() {
-        Log.d("AuthorizationListener", "authorization completed")
-    }
-
-    override fun onFailure(e: Exception) {
-        Log.e("AuthorizationListener", "authorization fail with error: ${e.message}")
-    }
-})
-```
-3. Start an intent(provided by SDK) for OAuth authorization:
-```
-val oAuthIntent = BMXCore.getInstance(this).getAuthorizationRequestIntent("YOUR_AUTH_REDIRECT_URI")
-startActivityForResult(oAuthIntent, REQUEST_CODE)
-```
-4. In your `onActivityResult` method, call `processAuthorizationResponse()` to pass the authorization results:
-```
-if (requestCode == REQUEST_CODE) {
-    BMXCore.getInstance(this).processAuthorizationResponse(data!!)
-} 
-```
-
-### Sign out
-```
-BMXCore.getInstance(context).signOut()
-```
-
-### Register for new call statuses
-```
-BMXCall.getInstance(this).events.register(object : CallStateListener {
-    override fun onCallState(state: CallState, call: Call) {
-        Log.i("CallState", "New call status: $state, call GUID: ${call.guid})")
-        when(state){
-            CallState.NEW -> {
-                // you have a new incoming call
-            }
-            CallState.ACCEPTED_ON_ANOTHER_DEVICE -> {
-                // the call has been answered on another device
-            }
-            CallState.ACCEPTED -> {
-                // the call has been accepted
-            }
-            CallState.END -> {
-                // Call has been ended, so you can close the call screen
-            }
-        }
-    }
-})
-```
 
 ### Video call
 
