@@ -12,7 +12,7 @@ See also
 
 ## After you get those up and running, check out
 
-* [SDK Guide](https://github.com/runslikebutter/android-demo-app/wiki/Working-with-the-SDK)
+* [Get started with our SDK](https://github.com/runslikebutter/android-demo-app/wiki/Getting-Started)
 * [SDK Documentation Updates](https://github.com/runslikebutter/android-demo-app/wiki/ButterflyMX-Android-SDK-Documentation-Updates) for updates to the SDK documentation
 
 > Note: Please [contact us](mailto:support@butterflymx.com) for any integration or partnership program questions.
