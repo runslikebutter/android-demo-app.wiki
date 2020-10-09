@@ -1,4 +1,4 @@
-With ButterflyMX SDK your Android apps can receive video calls from ButterflyMX intercom system and open the door.
+With ButterflyMX SDK your Android apps can receive video calls from the ButterflyMX intercom system and open the door.
 <br/><br/>
 _Note: our SDK supports x86 and x86_64 processor architectures, so to optimize your app final size please use [Android App Bundles](https://developer.android.com/guide/app-bundle)._
 
@@ -82,7 +82,7 @@ class CustomApp : Application() {
 
 
 ### 4. Authorization
-ButterflyMX system uses OAuth2 authorization process, you can implement this process by your self or SDK could help you with it.
+ButterflyMX system uses the OAuth2 authorization process, you can implement this process by your self or SDK could help you with it.
 
 First of all you need to provide the Client ID and Secret to SDK, there are 2 ways to do it:
 * Open your /app/res/values/strings.xml file and add the following:
@@ -205,7 +205,7 @@ _^  [notification](https://developer.android.com/training/notify-user/build-noti
 _^^  [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean))_
 
 Several panels could call one user at the same time, so to identify each call please use its GUID.
-To get the call GUID please use an object of the `Call` class provided with the new status. Use the method 'process(CallDetailsLoadedListener)' of the same object with the callback parameter to get call details like panel name, preview image and etc (you will find more description on the next step).
+To get the call GUID please use an object of the `Call` class provided with the new status. Use the method 'process(CallDetailsLoadedListener)' of the same object with the callback parameter to get call details like panel name, preview image, etc (you will find more description on the next step).
 
 ```
 BMXCall.getInstance(context).events.register(object : CallStateListener {
@@ -216,7 +216,7 @@ BMXCall.getInstance(context).events.register(object : CallStateListener {
                 // show an incoming call notification
             }
             CallState.ACCEPTED_ON_ANOTHER_DEVICE -> {
-                // hide incoming call notification and show a new one to inform the user about answered call on another device
+                // hide incoming call notification and show a new one to inform the user about the answered call on another device
             }
             CallState.ACCEPTED -> {
                 // start the UI timer
@@ -424,30 +424,3 @@ class CustomIncomingCallActivity : AppCompatActivity(), CallStateListener {
     }
 }
 ```
-
-
-
-
-### Video call
-
-_Note: SDK needs Camera and Microphone permissions for video calls, so [Request App Permissions](https://developer.android.com/training/permissions/requesting). We recommend requesting the permissions after successful OAuth authorization._
-
-To preview a call use the function:
-```
-Call.preview(incomingSurfaceView: SurfaceView, outgoingSurfaceView: SurfaceView)
-```
-An incoming video will be shown on `incomingSV`.  
-To get a Call object use `getCall(callGuid: String)` function.  
-Example:
-```
-val mCall = BMXCall.getInstance(context).getCall(intent.getStringExtra("call_guid"))
-mCall.preview(mVideoViewIncoming!!, mVideoViewOutgoing!!)
-```
-
-<br>To answer use `Call.answer()`. 
-<br>To hang up use `Call.hangUp()`. 
-<br>To open the door use `Call.openDoor()`. 
-<br>To switch a microphone use `Call.muteMic(true/false)`. 
-<br>To switch a speakerphone use `Call.enableSpeaker(true/false)`. 
-<br>To enable a camera use `Call.enableCamera(true/false)`. 
-<br>To get call details(panel name, preview image, ...) use the `Call.getDetails()` method. It could return null if it has not loaded yet. To guaranteed get it add the callback parameter when you use the `Call.process(callBack)` method.
