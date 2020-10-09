@@ -2,6 +2,8 @@ With ButterflyMX SDK your Android apps can receive video calls from ButterflyMX 
 <br/><br/>
 _Note: our SDK supports x86 and x86_64 processor architectures, so to optimize your app final size please use [Android App Bundles](https://developer.android.com/guide/app-bundle)._
 
+_We use Kotlin language for all code examples, all SDK features are also available from Java code._
+
 ### Prerequisites
 Before you install the SDK you need to get `ClientID`, `SecretID` and `Redirect URI` from the ButteflyMX development team.
 
@@ -314,7 +316,7 @@ class CustomIncomingCallActivity : AppCompatActivity() {
     }
     
     override fun onDestroy() {
-        // We recommend to hangUp the call for a case the user close the activity without any interaction
+        // We recommend to hangUp the call in a case the user close the activity after the call has been accepted
         mCall?.hangUp()
         // ...
     }
@@ -328,11 +330,19 @@ To implement other call experiences use an instance of `Call` class.
   </tr>
   <tr>
     <td>preview(SurfaceView, SurfaceView)</td>
-    <td>Preview the call, will show incoming video with muted sound</td> 
+    <td>Preview the call, it needs 2 SurfaceView for incoming and outgoing video.<br/><br/>
+
+
+Before the answer() function will be used: incoming video SurfaceView will show an image of a visitor, another SurfaceView will show nothing (black screen, so you can hide it). No audio both way.
+ 
+After the answer() function will be used: video from the panel will be displayed on the SurfaceView, android device camera will be disabled until you use enableCamera(Boolean) method.
+
+Do not use this method if the call has been already finished.
+ </td> 
   </tr>
   <tr>
     <td>answer()</td>
-    <td>Answer incoming call</td> 
+    <td>Answer incoming call. Will start to stream video and audio from the panel side to your android app and audio from the android device to the panel.</td> 
   </tr>
   <tr>
     <td>hangUp()</td>
@@ -340,23 +350,23 @@ To implement other call experiences use an instance of `Call` class.
   </tr>
   <tr>
     <td>openDoor()</td>
-    <td>Open the door</td> 
+    <td>Open the door, you can open the door no matter the call was ansered or not.</td> 
   </tr>
   <tr>
     <td>enableCamera(Boolean)</td>
-    <td>Enable/Disable the current user device camera. Disabled by default</td> 
+    <td>Enable/Disable the current user device camera. Disabled by default. It will makes effect only after the call will be answered.</td> 
   </tr>
    <tr>
     <td>enableSpeaker(Boolean)</td>
-    <td></td> 
+    <td>Enable/Disable the speaker, it will makes effect only after the call will be answered. Enabled by default.</td> 
   </tr>
   <tr>
     <td>muteMic(Boolean)</td>
-    <td></td> 
+    <td>Mute or unmute the device microphone, it will makes effect only after the call will be answered. unmuted by default.</td> 
   </tr>
   <tr>
-    <td>getGuid()</td>
-    <td>Returns the call GUID</td> 
+    <td>guid</td>
+    <td>Returns the current call GUID. It is a field not a method.</td> 
   </tr>
   <tr>
     <td>getState()</td>
@@ -364,15 +374,15 @@ To implement other call experiences use an instance of `Call` class.
   </tr>
   <tr>
     <td>process()</td>
-    <td>SDK will sync call status with the server</td> 
+    <td>SDK will sync call status with the server. Use it on a new call status received from ButterflyMX webhooks.</td> 
   </tr>
   <tr>
     <td>process(CallDetailsLoadedListener?)</td>
-    <td>SDK will sync call status with the server. Add listener as the parameter in case you need panel parameters (name, id, lastVisitorImage) for the current call, this params will be loaded asynchronously</td> 
+    <td>SDK will sync call status with the server. Use it on a new call status received from ButterflyMX webhooks. Optionally, add a listener as the parameter in case you need panel parameters (name, id, visitor image URL, ...) for the current call, this params will be loaded asynchronously.</td> 
   </tr>
   <tr>
     <td>getDetails()</td>
-    <td>Returns the object that contains the current call details (e.g. panel name, preview image, visitor type ...). Returns Null if it has not loaded yet. To get it guaranteed add the callback param when you use process(CallDetailsLoadedListener?) method</td> 
+    <td>Returns the object that contains the current call details (e.g. panel name, visitor image, visitor type ...). Returns Null if it has not loaded yet. To get it guaranteed add the callback param when you use process(CallDetailsLoadedListener?) method.</td> 
   </tr>
 </table>
 
@@ -380,8 +390,10 @@ To implement other call experiences use an instance of `Call` class.
 You need to finish the activity when the call ends, so register a [call state listener](https://github.com/runslikebutter/android-demo-app/wiki/Getting-Started/_edit#6-register-for-new-call-statuses) for your activity.
 ```
 class CustomIncomingCallActivity : AppCompatActivity(), CallStateListener {
+    private var callGUID: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        callGUID = intent.getStringExtra("call_guid")
         BMXCall.getInstance(this).events.register(this)
         // ...
     }
@@ -389,6 +401,10 @@ class CustomIncomingCallActivity : AppCompatActivity(), CallStateListener {
     // ...
 
    override fun onCallState(state: CallState, call: Call) {
+        if(callGUID == call.guid) {
+            // ignore all other calls
+            return
+        }
         when (state) {
             CallState.END, CallState.ACCEPTED_ON_ANOTHER_DEVICE -> {
                 finish() // finish the activity
