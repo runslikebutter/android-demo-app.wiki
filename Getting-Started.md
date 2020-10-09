@@ -413,7 +413,7 @@ class CustomIncomingCallActivity : AppCompatActivity(), CallStateListener {
                 finish() // finish the activity
             }
             CallState.ACCEPTED -> {
-                // Optionally update your UI and show a call timer
+                // Optionally update your UI (e.g. show camera and microphone buttons).
             }
         }
     }
