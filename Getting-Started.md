@@ -8,7 +8,7 @@ _We use Kotlin language for all code examples, all SDK features are also availab
 Before you install the SDK you need to get `ClientID`, `SecretID` and `Redirect URI` from the ButteflyMX development team.
 
 ### 1. Add dependencies
-In Android Studio, add the SDK dependency to your app-level build.gradle file:  
+In Android Studio, add the SDK dependency to your app-level `build.gradle` file:  
 ```
 dependencies {
   ...
@@ -34,7 +34,7 @@ Add the following to your app's manifest:
 <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 ```
 
-* A service:  
+* Service:  
 ```
 <service android:name="com.butterflymx.sdk.call.AppService" android:stopWithTask="true" />
 ```
