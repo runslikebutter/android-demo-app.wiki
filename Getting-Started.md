@@ -333,16 +333,16 @@ To implement other call experiences use an instance of `Call` class. We recommen
     <td>Preview the call, it needs 2 SurfaceView for incoming and outgoing video.<br/><br/>
 
 
-Before the answer() function will be used: incoming video SurfaceView will show an image of a visitor, another SurfaceView will show nothing (black screen, so you can hide it). No audio both way.
+Before the answer() method will be used: incoming video SurfaceView will show an image of a visitor, another SurfaceView will show nothing (black screen, so you can hide it). No audio both way.
  
-After the answer() function will be used: video from the panel will be displayed on the SurfaceView, android device camera will be disabled until you use enableCamera(Boolean) method.
+After the answer() method will be used: video from the panel will be displayed on the SurfaceView, android device camera will be disabled until you use enableCamera(Boolean) method.
 
 Do not use this method if the call has been already finished.
  </td> 
   </tr>
   <tr>
     <td>answer()</td>
-    <td>Answer incoming call. Will start to stream video and audio from the panel side to your android app and audio from the android device to the panel.</td> 
+    <td>Answer the incoming call. Will start to stream video and audio from the panel side to your android app and audio from the android device to the panel.</td> 
   </tr>
   <tr>
     <td>hangUp()</td>
@@ -350,26 +350,26 @@ Do not use this method if the call has been already finished.
   </tr>
   <tr>
     <td>openDoor()</td>
-    <td>Open the door, you can open the door no matter the call was ansered or not.</td> 
+    <td>Open the door, you can open the door no matter the call was answered or not.</td> 
   </tr>
   <tr>
     <td>enableCamera(Boolean)</td>
-    <td>Enable/Disable the current user device camera. Disabled by default. It will makes effect only after the call will be answered.
-Throws SecurityException if app does not have the camera permission.</td> 
+    <td>Enable/Disable the current user device camera. Disabled by default. It will take effect only after the call will be answered.
+Throws SecurityException if your app does not have the camera permission.</td> 
   </tr>
    <tr>
     <td>enableSpeaker(Boolean)</td>
-    <td>Enable/Disable the speaker, it will makes effect only after the call will be answered. Enabled by default.</td> 
+    <td>Enable/Disable the speaker, it will take effect only after the call will be answered. Enabled by default.</td> 
   </tr>
   <tr>
     <td>muteMic(Boolean)</td>
-    <td>Mute or unmute the device microphone, it will makes effect only after the call will be answered. unmuted by default.
-Throws SecurityException if app does not have the microphone permission.
+    <td>Mute or unmute the device microphone, it will take effect only after the call will be answered. Unmuted by default.
+Throws SecurityException if your app does not have the microphone permission.
 </td> 
   </tr>
   <tr>
     <td>guid</td>
-    <td>Returns the current call GUID. It is a field not a method.</td> 
+    <td>Returns the current call GUID.</td> 
   </tr>
   <tr>
     <td>getState()</td>
@@ -377,15 +377,15 @@ Throws SecurityException if app does not have the microphone permission.
   </tr>
   <tr>
     <td>process()</td>
-    <td>SDK will sync call status with the server. Use it on a new call status received from ButterflyMX webhooks.</td> 
+    <td>SDK will sync the current call status with the server. Use it on a new call status received from ButterflyMX webhooks.</td> 
   </tr>
   <tr>
     <td>process(CallDetailsLoadedListener?)</td>
-    <td>SDK will sync call status with the server. Use it on a new call status received from ButterflyMX webhooks. Use this method also to get asynchronously panel parameters (name, id, visitor image URL, ...) for the current call, just add a listener as the parameter.</td> 
+    <td>SDK will sync the current call status with the server. Use it on a new call status received from ButterflyMX webhooks. Use it also to get asynchronously panel parameters (name, id, visitor image URL, ...) for the current call, just add a listener as the parameter.</td> 
   </tr>
   <tr>
     <td>getDetails()</td>
-    <td>Returns the object that contains the current call details (e.g. panel name, visitor image, visitor type ...). Returns Null if it has not loaded yet. To get it guaranteed add the callback param when you use process(CallDetailsLoadedListener?) method.</td> 
+    <td>Returns the object that contains the current call details (e.g. panel name, visitor image, visitor type ...). Returns Null if it has not loaded yet. To get it guaranteed add the callback param when you use process(CallDetailsLoadedListener) method.</td> 
   </tr>
 </table>
 
