@@ -322,7 +322,7 @@ class CustomIncomingCallActivity : AppCompatActivity() {
     }
 }
 ```
-To implement other call experiences use an instance of `Call` class.
+To implement other call experiences use an instance of `Call` class. We recommend to implement: open door, accept a call, mute microphone, enable camera buttons.
 <table style="width:100%">
   <tr>
     <th>Call class methonds</th>
