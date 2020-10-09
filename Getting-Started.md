@@ -354,7 +354,8 @@ Do not use this method if the call has been already finished.
   </tr>
   <tr>
     <td>enableCamera(Boolean)</td>
-    <td>Enable/Disable the current user device camera. Disabled by default. It will makes effect only after the call will be answered.</td> 
+    <td>Enable/Disable the current user device camera. Disabled by default. It will makes effect only after the call will be answered.
+Throws SecurityException if app does not have the camera permission.</td> 
   </tr>
    <tr>
     <td>enableSpeaker(Boolean)</td>
@@ -362,7 +363,9 @@ Do not use this method if the call has been already finished.
   </tr>
   <tr>
     <td>muteMic(Boolean)</td>
-    <td>Mute or unmute the device microphone, it will makes effect only after the call will be answered. unmuted by default.</td> 
+    <td>Mute or unmute the device microphone, it will makes effect only after the call will be answered. unmuted by default.
+Throws SecurityException if app does not have the microphone permission.
+</td> 
   </tr>
   <tr>
     <td>guid</td>
