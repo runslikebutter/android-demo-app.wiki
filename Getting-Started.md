@@ -381,7 +381,7 @@ Throws SecurityException if app does not have the microphone permission.
   </tr>
   <tr>
     <td>process(CallDetailsLoadedListener?)</td>
-    <td>SDK will sync call status with the server. Use it on a new call status received from ButterflyMX webhooks. Optionally, add a listener as the parameter in case you need panel parameters (name, id, visitor image URL, ...) for the current call, this params will be loaded asynchronously.</td> 
+    <td>SDK will sync call status with the server. Use it on a new call status received from ButterflyMX webhooks. Use this method also to get asynchronously panel parameters (name, id, visitor image URL, ...) for the current call, just add a listener as the parameter.</td> 
   </tr>
   <tr>
     <td>getDetails()</td>
