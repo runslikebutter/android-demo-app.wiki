@@ -171,7 +171,7 @@ BMXCore.getInstance(context).signOut()
 
 SDK needs Camera and Microphone permissions for video calls, so [Request App Permissions](https://developer.android.com/training/permissions/requesting). We recommend requesting the permissions after successful OAuth authorization.
 
-_Note: Without these permissions SDK will continue to work, you could receive a call, see a call preview image, incoming video, but you cannot enable your camera or microphone, you cannot also hear a visitor from the panel side. For the best practice and better user experience request these permissions and explain please its value for the user._
+_Note: Without these permissions SDK will continue to work, you could receive a call, see a call preview image, incoming video, but you cannot enable your camera or microphone, you cannot also hear a visitor. For the best practice and better user experience request these permissions and explain please its value for the user._
 
 
 ### 6. Register for new call statuses
@@ -184,7 +184,7 @@ SDK will notify you about new call statuses, there are the following statuses:
   </tr>
   <tr>
     <td>NEW</td>
-    <td>One of the panels is calling you. Inform a user about a new call, we recommend to show a notification^. Optionally, you can provide a full-screen intent^^, it could be the same call activity as you use to show call preview, incomin video, ... .</td>
+    <td>Someone is calling you. Inform a user about a new call, we recommend to show a notification^. Optionally, you can provide a full-screen intent^^, it could be the same call activity as you use to show call preview, incomin video, ... .</td>
   </tr>
  <tr>
     <td>ACCEPTED_ON_ANOTHER_DEVICE</td>
@@ -204,7 +204,7 @@ SDK will notify you about new call statuses, there are the following statuses:
 _^  [notification](https://developer.android.com/training/notify-user/build-notification#urgent-message)_    
 _^^  [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean))_
 
-Several panels could call one user at the same time, so to identify each call please use its GUID.
+Several touch screens could call one user at the same time, so to identify each call please use its GUID.
 To get the call GUID please use an object of the `Call` class provided with the new status. Use the method 'process(CallDetailsLoadedListener)' of the same object with the callback parameter to get call details like panel name, preview image, etc (you will find more description on the next step).
 
 ```
@@ -239,7 +239,7 @@ To get call details (panel name, preview image, etc.) add the optional callback 
 ```
 BMXCall.getInstance(context).getCall("CALL_GUID").process(object : CallDetailsLoadedListener {
     override fun onCallDetailsLoaded(details: CallDetails) {
-        Log.i(TAG, "The call with guid $guid was initiated from the panel ${details.panelName}")
+        Log.i(TAG, "The call with guid $guid was initiated from the touch screen ${details.panelName}")
     }
 })
 ```
@@ -259,7 +259,7 @@ BMXCall.getInstance(context).getCall("CALL_GUID").process(object : CallDetailsLo
   </tr>
   <tr>
     <td>panelName</td>
-    <td>Name of the panel which has called to you</td> 
+    <td>Name of the touch screen which has called to you</td> 
   </tr>
   <tr>
     <td>panelId</td>
@@ -335,14 +335,14 @@ To implement other call experiences use an instance of `Call` class. We recommen
 
 Before the answer() method will be used: incoming video SurfaceView will show an image of a visitor, another SurfaceView will show nothing (black screen, so you can hide it). No audio both way.
  
-After the answer() method will be used: video from the panel will be displayed on the SurfaceView, android device camera will be disabled until you use enableCamera(Boolean) method.
+After the answer() method will be used: video from the smart intercom system will be displayed on the SurfaceView, android device camera will be disabled until you use enableCamera(Boolean) method.
 
 Do not use this method if the call has been already finished.
  </td> 
   </tr>
   <tr>
     <td>answer()</td>
-    <td>Answer the incoming call. Will start to stream video and audio from the panel side to your android app and audio from the android device to the panel.</td> 
+    <td>Answer the incoming call. Will start to stream video and audio from the smart intercom system side to your android app and audio from the android device to the ButterflyMX touch screen.</td> 
   </tr>
   <tr>
     <td>hangUp()</td>
@@ -381,7 +381,7 @@ Throws SecurityException if your app does not have the microphone permission.
   </tr>
   <tr>
     <td>process(CallDetailsLoadedListener?)</td>
-    <td>SDK will sync the current call status with the server. Use it on a new call status received from ButterflyMX webhooks. Use it also to get asynchronously panel parameters (name, id, visitor image URL, ...) for the current call, just add a listener as the parameter.</td> 
+    <td>SDK will sync the current call status with the server. Use it on a new call status received from ButterflyMX webhooks. Use it also to get asynchronously call parameters (name, id, visitor image URL, ...) for the current call, just add a listener as the parameter.</td> 
   </tr>
   <tr>
     <td>getDetails()</td>
