@@ -42,7 +42,6 @@ Add the following to your app's manifest:
 (Optional) You can change the default SDK configurations, set it before any SDK interactions (e.g. inside custom `Application` class `onCreate()` method) check an example below.
 ```
 class CustomApp : Application() {
-
     override fun onCreate() {
         val config = BMXConfig.Builder()
                 .setEndpointType(EndpointType.PROD)
@@ -71,7 +70,7 @@ class CustomApp : Application() {
  </tr>
  <tr>
   <td>enableDefaultLogger(Boolean)</td>
-  <td>SDK produces its own logs with the `ButterflyMX` tag. You can enable or disable it using this method. By default it enables.</td>
+  <td>SDK produces its own logs with the `ButterflyMX` tag. You can enable or disable it using this method. It enables by default.</td>
  </tr>
  <tr>
    <td>setLogger(Logger)</td>
@@ -82,15 +81,15 @@ class CustomApp : Application() {
 
 
 ### 4. Authorization
-ButterflyMX system uses the OAuth2 authorization process, you can implement this process by your self or SDK could help you with it.
+ButterflyMX system uses the OAuth2 authorization process, our SDK could help you with it or you can implement this process by yourself.
 
-First of all you need to provide the Client ID and Secret to SDK, there are 2 ways to do it:
-* Open your /app/res/values/strings.xml file and add the following:
+First of all you need to provide the `ClientID` and `Secret` to SDK, there are 2 ways to do it:
+* Open your `/app/res/values/strings.xml` file and add the following:
 ```
 <string name="butterflymx_client_id">[CLIENT_ID]</string>
 <string name="butterflymx_secret_id">[SECRET]</string>
 ```
-* Or provide them via configurtions:
+* Or provide them via [configurations](https://github.com/runslikebutter/android-demo-app/wiki/Getting-Started/#3-configure-sdk):
 ```
 val config = BMXConfig.Builder()
                 .setAuthConfig("CLIENT_ID", "SECRET")
@@ -98,7 +97,8 @@ val config = BMXConfig.Builder()
 BMXCore.getInstance(context).setConfig(config)
 ```
 **Use SDK for OAuth authorization**
-1. Integrate additional SDK
+1. Integrate an additional SDK
+
 In your project, open your_app > Gradle Scripts > build.gradle (Module: app) and add the following:
 * `dependencies` section `implementation 'net.openid:appauth:0.7.1'`
 * `defaultConfig` section
@@ -128,7 +128,7 @@ private val REQUEST_CODE = 345;
 val oAuthIntent = BMXCore.getInstance(context).getAuthorizationRequestIntent("YOUR_AUTH_REDIRECT_URI")
 startActivityForResult(oAuthIntent, REQUEST_CODE)
 ```
-4. Ovveride `onActivityResult` method and pass the authorization results to `processAuthorizationResponse()` SDK method:
+4. Ovveride `onActivityResult` method and pass the authorization result to `processAuthorizationResponse()` SDK method:
 ```
 private val REQUEST_CODE = 345;
 // ...
@@ -141,7 +141,7 @@ override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) 
 
 **Your own OAuth implementation**
 
-In a case, you have your own OAuth implementation you will get an access token and a refresh token as a result of successful OAuth authorization, provide them to SDK:
+In a case, you have your own OAuth implementation you will get an access token and a refresh token as a result of the successful OAuth authorization, provide them to SDK:
 ```
 BMXCore.getInstance(context).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"), object : RequestCallBack {
             override fun onSuccess() {
@@ -156,7 +156,7 @@ BMXCore.getInstance(context).authorize(AuthToken("ACCESS_TOKEN", "REFRESH_TOKEN"
 **Token Expiration**
 
 
-SDK will automatically handle access token refresh, no matter you have used our`s or your`s OAuth implementation.
+SDK will automatically handle access token refresh, no matter you have used our's or your's OAuth implementation.
 
 
 
@@ -169,14 +169,14 @@ BMXCore.getInstance(context).signOut()
 
 ### 5. Request the permissions
 
-SDK needs Camera and Microphone permissions for video calls, so [Request App Permissions](https://developer.android.com/training/permissions/requesting). We recommend requesting the permissions after successful OAuth authorization.
+SDK needs Camera and Microphone permissions for video calls, so [Request App Permissions](https://developer.android.com/training/permissions/requesting). We recommend requesting the permissions after a successful OAuth authorization.
 
 _Note: Without these permissions SDK will continue to work, you could receive a call, see a call preview image, incoming video, but you cannot enable your camera or microphone, you cannot also hear a visitor. For the best practice and better user experience request these permissions and explain please its value for the user._
 
 
 ### 6. Register for new call statuses
 
-SDK will notify you about new call statuses, there are the following statuses:
+SDK will notify your app about new call statuses, there are the following statuses:
 <table style="width:100%">
   <tr>
     <th>Call Status</th>
@@ -390,7 +390,7 @@ Throws SecurityException if your app does not have the microphone permission.
 </table>
 
 3. Register call state listener inside the activity
-You need to finish the activity when the call ends, so register a [call state listener](https://github.com/runslikebutter/android-demo-app/wiki/Getting-Started/_edit#6-register-for-new-call-statuses) for your activity.
+You need to finish the activity when the call ends, so register a [call state listener](https://github.com/runslikebutter/android-demo-app/wiki/Getting-Started/#6-register-for-new-call-statuses) for your activity.
 ```
 class CustomIncomingCallActivity : AppCompatActivity(), CallStateListener {
     private var callGUID: String? = null
