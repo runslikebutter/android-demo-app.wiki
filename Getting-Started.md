@@ -205,7 +205,7 @@ _^  [notification](https://developer.android.com/training/notify-user/build-noti
 _^^  [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean))_
 
 Several touch screens could call one user at the same time, so to identify each call please use its GUID.
-To get the call GUID please use an object of the `Call` class provided with the new status. Use the method 'process(CallDetailsLoadedListener)' of the same object with the callback parameter to get call details like panel name, preview image, etc (you will find more description on the next step).
+To get the call GUID please use an object of the `Call` class provided with the new status. Use the method [process(CallDetailsLoadedListener)](https://github.com/runslikebutter/android-demo-app/wiki/Getting-Started#7-notify-sdk-about-new-call-statuses) of the same object with the callback parameter to get call details like panel name, preview image, etc.
 
 ```
 BMXCall.getInstance(context).events.register(object : CallStateListener {
@@ -218,9 +218,7 @@ BMXCall.getInstance(context).events.register(object : CallStateListener {
             CallState.ACCEPTED_ON_ANOTHER_DEVICE -> {
                 // hide incoming call notification and show a new one to inform the user about the answered call on another device
             }
-            CallState.ACCEPTED -> {
-                // start the UI timer
-            }
+            CallState.ACCEPTED -> {}
             CallState.END -> {
                 // Hide incoming call notification (or close incoming call screen). If user didnt react on the call - show missed call notification
             }
@@ -255,7 +253,7 @@ BMXCall.getInstance(context).getCall("CALL_GUID").process(object : CallDetailsLo
   </tr>
   <tr>
     <td>notificationType</td>
-    <td>Visitor type (could be visitor or delivery</td> 
+    <td>Visitor type (could be visitor or delivery)</td> 
   </tr>
   <tr>
     <td>panelName</td>
@@ -263,14 +261,14 @@ BMXCall.getInstance(context).getCall("CALL_GUID").process(object : CallDetailsLo
   </tr>
   <tr>
     <td>panelId</td>
-    <td>Panel ID which has called to you</td> 
+    <td>Touch screen ID which has called to you</td> 
   </tr>
 </table>
 
 
 ### 8. Create an incoming call screen
 
-ButterflyMX SDK allows your app to have 2-way video communication with our smart intercom. So you need to create UI to show incoming and outgoing video. We recommend creating an incoming call activity, show it after a user has reacted to an incoming call notification, or use it as [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean)) for the incoming notification.
+ButterflyMX SDK allows your app to have 2-way video communication with our smart intercom. So you need to create UI to show incoming and outgoing video. We recommend creating an incoming call activity, show it after a user has reacted to an incoming call notification, or use it as [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean)) for the incoming call notification.
 
 1. Place 2 `SurfaceView` elements on your activity layout XML file `custom_call_activity_layot.xml`.
 ```
@@ -301,9 +299,9 @@ To get an instance of the `Call` class use `getCall("CALL_GUID")` method of the 
 import com.butterflymx.sdk.call.interfaces.Call
 ...
 class CustomIncomingCallActivity : AppCompatActivity() {
-    private var mCall: Call? = null
-    private var mVideoViewIncoming: SurfaceView? = null
-    private var mVideoViewOutgoing: SurfaceView? = null
+    private lateinit var mCall: Call
+    private lateinit var mVideoViewIncoming: SurfaceView
+    private lateinit var mVideoViewOutgoing: SurfaceView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // ...
@@ -312,17 +310,17 @@ class CustomIncomingCallActivity : AppCompatActivity() {
         // Provide your SurfaceView objects to the SDK
         mVideoIncoming = findViewById(R.id.incoming_video_surface)
         mVideoOutgoing = findViewById(R.id.outgoing_video_surface)
-        mCall?.preview(mVideoViewIncoming!!, mVideoViewOutgoing!!)
+        mCall.preview(mVideoViewIncoming, mVideoViewOutgoing)
     }
     
     override fun onDestroy() {
         // We recommend to hangUp the call in a case the user close the activity after the call has been accepted
-        mCall?.hangUp()
+        mCall.hangUp()
         // ...
     }
 }
 ```
-To implement other call experiences use an instance of `Call` class. We recommend to implement: open door, accept a call, mute microphone, enable camera buttons.
+To implement other call experiences use an instance of `Call` class. We recommend to implement: open door, accept call, mute microphone, enable camera and hang up buttons.
 <table style="width:100%">
   <tr>
     <th>Call class methonds</th>
@@ -342,7 +340,7 @@ Do not use this method if the call has been already finished.
   </tr>
   <tr>
     <td>answer()</td>
-    <td>Answer the incoming call. Will start to stream video and audio from the smart intercom system side to your android app and audio from the android device to the ButterflyMX touch screen.</td> 
+    <td>Answer the incoming call. Will start to stream video and audio from the smart intercom system to your android app and audio from the android device back to the ButterflyMX touch screen.</td> 
   </tr>
   <tr>
     <td>hangUp()</td>
@@ -354,17 +352,17 @@ Do not use this method if the call has been already finished.
   </tr>
   <tr>
     <td>enableCamera(Boolean)</td>
-    <td>Enable/Disable the current user device camera. Disabled by default. It will take effect only after the call will be answered.
-Throws SecurityException if your app does not have the camera permission.</td> 
+    <td>Enable/Disable the current user device camera. It is disabled by default. It will take effect only after the call will be answered.
+Throws a Security Exception if your app does not have the camera permission.</td> 
   </tr>
    <tr>
     <td>enableSpeaker(Boolean)</td>
-    <td>Enable/Disable the speaker, it will take effect only after the call will be answered. Enabled by default.</td> 
+    <td>Enable/Disable the speaker, it will take effect only after the call will be answered. It is enabled by default.</td> 
   </tr>
   <tr>
     <td>muteMic(Boolean)</td>
-    <td>Mute or unmute the device microphone, it will take effect only after the call will be answered. Unmuted by default.
-Throws SecurityException if your app does not have the microphone permission.
+    <td>Mute or unmute the device microphone, it will take effect only after the call will be answered. It is unmuted by default.
+Throws a Security Exception if your app does not have the microphone permission.
 </td> 
   </tr>
   <tr>
@@ -381,7 +379,7 @@ Throws SecurityException if your app does not have the microphone permission.
   </tr>
   <tr>
     <td>process(CallDetailsLoadedListener?)</td>
-    <td>SDK will sync the current call status with the server. Use it on a new call status received from ButterflyMX webhooks. Use it also to get asynchronously call parameters (name, id, visitor image URL, ...) for the current call, just add a listener as the parameter.</td> 
+    <td>SDK will sync the current call status with the server. Use it on a new call status received from ButterflyMX webhooks. Use it also to get asynchronously call parameters (panel name, panel id, visitor image URL, ...) for the current call, just add a listener as the parameter.</td> 
   </tr>
   <tr>
     <td>getDetails()</td>
@@ -390,6 +388,7 @@ Throws SecurityException if your app does not have the microphone permission.
 </table>
 
 3. Register call state listener inside the activity
+
 You need to finish the activity when the call ends, so register a [call state listener](https://github.com/runslikebutter/android-demo-app/wiki/Getting-Started/#6-register-for-new-call-statuses) for your activity.
 ```
 class CustomIncomingCallActivity : AppCompatActivity(), CallStateListener {
