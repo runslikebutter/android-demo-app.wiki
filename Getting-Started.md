@@ -18,7 +18,7 @@ implementation ‘moe.banana:moshi-jsonapi:3.2.2’
 implementation ‘com.google.dagger:dagger:2.16’
 kapt ‘com.google.dagger:dagger-compiler:2.16’
 
-implementation 'com.butterflymx:sdk-core:1.1.9@arr'
+implementation 'com.butterflymx:sdk-core:1.1.10@arr'
 implementation 'com.butterflymx.sdk.call:sdk-call:1.1.93@arr'
 ```
 ### 2. Modify Manifest.xml
