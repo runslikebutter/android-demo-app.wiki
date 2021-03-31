@@ -7,7 +7,31 @@ _We use Kotlin language for all code examples, all SDK features are also availab
 ### Prerequisites
 Before you install the SDK you need to get `ClientID`, `SecretID` and `Redirect URI` from the ButteflyMX development team.
 
-### 1. Add dependencies
+### 1. Configure a new repository
+ ButteflyMX Android SDKs are stored on [GitHub Packages](https://docs.github.com/en/packages/learn-github-packages/about-github-packages).
+ 
+a) To access GitHub packages you need to use a personal access token with the scope `read:packages`.
+Please follow the [guide](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token) to generate it.
+
+b) Add a new repository to your Gradle file. The repository URL is `https://maven.pkg.github.com/runslikebutter/android-sdk-repository/`:
+```
+...
+allprojects {
+    repositories {
+        // ...
+         maven{ 
+            url "https://maven.pkg.github.com/runslikebutter/android-sdk-repository/"
+            name 'ButterflyMX'
+            credentials {
+                username = "YOUR_GITHUB_USERNAME"
+                password = "YOUR_GITHUB_ACCESS_TOKEN"
+            }
+        }
+    }
+}
+```
+
+### 2. Add dependencies
 In Android Studio, add the SDK dependency to your app-level `build.gradle` file:  
 ```
 dependencies {
@@ -21,7 +45,7 @@ kapt ‘com.google.dagger:dagger-compiler:2.16’
 implementation 'com.butterflymx:sdk-core:1.1.10@arr'
 implementation 'com.butterflymx.sdk.call:sdk-call:1.1.93@arr'
 ```
-### 2. Modify Manifest.xml
+### 3. Modify Manifest.xml
 Add the following to your app's manifest:
 * Permissions:  
 ```
@@ -38,7 +62,7 @@ Add the following to your app's manifest:
 ```
 <service android:name="com.butterflymx.sdk.call.AppService" android:stopWithTask="true" />
 ```
-### 3. Configure SDK
+### 4. Configure SDK
 (Optional) You can change the default SDK configurations, set it before any SDK interactions (e.g. inside custom `Application` class `onCreate()` method) check an example below.
 ```
 class CustomApp : Application() {
@@ -80,7 +104,7 @@ class CustomApp : Application() {
 
 
 
-### 4. Authorization
+### 5. Authorization
 ButterflyMX system uses the OAuth2 authorization process, our SDK could help you with it or you can implement this process by yourself.
 
 First of all you need to provide the `ClientID` and `Secret` to SDK, there are 2 ways to do it:
@@ -167,14 +191,14 @@ To finish the current user session call the `signOut()` method of Core SDK.
 BMXCore.getInstance(context).signOut()
 ```
 
-### 5. Request the permissions
+### 6. Request the permissions
 
 SDK needs Camera and Microphone permissions for video calls, so [Request App Permissions](https://developer.android.com/training/permissions/requesting). We recommend requesting the permissions after a successful OAuth authorization.
 
 _Note: Without these permissions SDK will continue to work, you could receive a call, see a call preview image, incoming video, but you cannot enable your camera or microphone, you cannot also hear a visitor. For the best practice and better user experience request these permissions and explain please its value for the user._
 
 
-### 6. Register for new call statuses
+### 7. Register for new call statuses
 
 SDK will notify your app about new call statuses, there are the following statuses:
 <table style="width:100%">
@@ -226,7 +250,7 @@ BMXCall.getInstance(context).events.register(object : CallStateListener {
     }
 })
 ```
-### 7. Notify SDK about new call statuses
+### 8. Notify SDK about new call statuses
 
 The ButterflyMX server will notify your system about every new call status via [tenant level webhook](https://apidocs.butterflymx.com/core/v3/test/index.html#tenants-integrations) or [building level webhook](https://apidocs.butterflymx.com/core/v3/test/index.html#buildings-integrations). You need to deliver this information to your Android app ( e.g. using FCM or some another way) and notify the SDK about it.
 
@@ -266,7 +290,7 @@ BMXCall.getInstance(context).getCall("CALL_GUID").process(object : CallDetailsLo
 </table>
 
 
-### 8. Create an incoming call screen
+### 9. Create an incoming call screen
 
 ButterflyMX SDK allows your app to have 2-way video communication with our smart intercom. So you need to create UI to show incoming and outgoing video. We recommend creating an incoming call activity, show it after a user has reacted to an incoming call notification, or use it as [full-screen intent](https://developer.android.com/reference/android/app/Notification.Builder#setFullScreenIntent(android.app.PendingIntent,%20boolean)) for the incoming call notification.
 
