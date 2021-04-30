@@ -42,7 +42,7 @@ implementation ‘moe.banana:moshi-jsonapi:3.2.2’
 implementation ‘com.google.dagger:dagger:2.16’
 kapt ‘com.google.dagger:dagger-compiler:2.16’
 
-implementation 'com.butterflymx:sdk-core:1.1.10@aar'
+implementation 'com.butterflymx:sdk-core:1.1.11@aar'
 implementation 'com.butterflymx:sdk-call:1.1.93@aar'
 ```
 ### 3. Modify Manifest.xml
