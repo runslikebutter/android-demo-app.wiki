@@ -43,7 +43,7 @@ implementation ‘com.google.dagger:dagger:2.16’
 kapt ‘com.google.dagger:dagger-compiler:2.16’
 
 implementation 'com.butterflymx:sdk-core:1.1.11@aar'
-implementation 'com.butterflymx:sdk-call:1.1.93@aar'
+implementation 'com.butterflymx:sdk-call:1.1.94@aar'
 ```
 ### 3. Modify Manifest.xml
 Add the following to your app's manifest:
