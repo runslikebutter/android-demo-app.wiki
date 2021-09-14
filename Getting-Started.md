@@ -36,14 +36,14 @@ In Android Studio, add the SDK dependency to your app-level `build.gradle` file:
 ```
 dependencies {
   ...
-implementation ‘com.squareup.retrofit2:retrofit:2.4.0’
+implementation ‘com.squareup.retrofit2:retrofit:2.9.0’
 implementation ‘com.squareup.retrofit2:converter-moshi:2.3.0’
-implementation ‘moe.banana:moshi-jsonapi:3.2.2’
-implementation ‘com.google.dagger:dagger:2.16’
-kapt ‘com.google.dagger:dagger-compiler:2.16’
+implementation ‘moe.banana:moshi-jsonapi:3.3.1’
+implementation ‘com.google.dagger:dagger:2.28.3’
+kapt ‘com.google.dagger:dagger-compiler:2.28.3’
 
-implementation 'com.butterflymx:sdk-core:1.1.11@aar'
-implementation 'com.butterflymx:sdk-call:1.1.94@aar'
+implementation 'com.butterflymx:sdk-core:1.1.12@aar'
+implementation 'com.butterflymx:sdk-call:1.1.95@aar'
 ```
 ### 3. Modify Manifest.xml
 Add the following to your app's manifest:
@@ -124,7 +124,7 @@ BMXCore.getInstance(context).setConfig(config)
 1. Integrate an additional SDK
 
 In your project, open your_app > Gradle Scripts > build.gradle (Module: app) and add the following:
-* `dependencies` section `implementation 'net.openid:appauth:0.7.1'`
+* `dependencies` section `implementation 'net.openid:appauth:0.10.0'`
 * `defaultConfig` section
 ```
 android.defaultConfig.manifestPlaceholders = [
