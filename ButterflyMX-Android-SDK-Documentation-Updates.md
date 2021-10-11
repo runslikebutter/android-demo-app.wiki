@@ -4,9 +4,26 @@
 implementation 'com.twilio:video-android:6.3.0'
 ```
 
-2) Update classes for video stream from `SurfaceView` to `com.butterflymx.sdk.call.BMXVideoView`.
+2) Update classes for video stream from `SurfaceView` to `com.butterflymx.sdk.call.BMXVideoView`:
+```
+    <com.butterflymx.sdk.call.BMXVideoView
+        android:id="@+id/video_surface_incoming"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-
+    <com.butterflymx.sdk.call.BMXVideoView
+        android:id="@+id/video_surface_outgoing"
+        android:layout_width="80dp"
+        android:layout_height="100dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+```
 
 
 ## Update to version 1.1.12/1.1.95
