@@ -7,6 +7,8 @@ implementation 'com.twilio:video-android:6.3.0'
 2) Update classes for video stream from `SurfaceView` to `com.butterflymx.sdk.call.BMXVideoView`.
 
 
+
+
 ## Update to version 1.1.12/1.1.95
 
 - Support target SDK 30
