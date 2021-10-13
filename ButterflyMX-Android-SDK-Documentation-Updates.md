@@ -1,4 +1,4 @@
-## Update to version 1.1.13/1.1.96
+## Update to version SDK Core 1.1.13 and SDK Call 1.1.96
 1) Add new dependencies to your `build.gradle` file:
 ```
 implementation 'com.twilio:video-android:6.3.0'
