@@ -1,4 +1,7 @@
 ## Update to version SDK Core 1.1.13 and SDK Call 1.1.96
+
+Note: Starting from the SDK Call version 1.1.96 the video stream will be initiated immediately after `preview()` function has been used. We recommend do not previewing the video immediately without user interaction (before a user accepts a call or click on a notification). Because in this case a video stream and the call will be available only for the device that used `preview()` function first, other devices with the same user account will get the `END` call status.
+
 1) Add new dependencies to your `build.gradle` file:
 ```
 implementation 'com.twilio:video-android:6.3.0'
@@ -26,7 +29,7 @@ implementation 'com.twilio:video-android:6.3.0'
 ```
 
 
-## Update to version 1.1.12/1.1.95
+## Update to version SDK Core 1.1.12 and SDK Call 1.1.95
 
 - Support target SDK 30
 - Support AndroidX
