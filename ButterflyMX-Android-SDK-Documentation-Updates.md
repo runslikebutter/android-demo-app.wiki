@@ -1,4 +1,4 @@
-## Update to version SDK Core 1.1.13 and SDK Call 1.1.96
+## Update to version SDK Call 1.1.96
 
 We updated our SDK with the multiple video call providers support. A provider is chosen based on the software installed on an Intercom. SDK automatically identifies the source of the call and handles the processing.
 In order to support multiple video call providers the SDK migration is required.
