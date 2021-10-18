@@ -1,5 +1,8 @@
 ## Update to version SDK Core 1.1.13 and SDK Call 1.1.96
 
+We updated our SDK with the multiple video call providers support. A provider is chosen based on the software installed on an Intercom. SDK automatically identifies the source of the call and handles the processing.
+In order to support multiple video call providers the SDK migration is required.
+
 _Note: Starting from the SDK Call version 1.1.96 the video stream will be initiated immediately after `preview()` function has been used. We recommend do not previewing the video immediately without user interaction (before a user accepts a call or click on a notification). Because in this case a video stream and the call will be available only for the device that used `preview()` function first, other devices with the same user account will get the `END` call status._
 
 1) Add new dependencies to your `build.gradle` file:
