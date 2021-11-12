@@ -55,5 +55,5 @@ implementation 'net.openid:appauth:0.10.0'
 implementation 'com.butterflymx:sdk-core:1.1.12@aar'
 implementation 'com.butterflymx:sdk-call:1.1.95@aar'
 ```
-## Installing the new Intercom Software
+## Installing the new Monarch Intercom
 [Monarch Intercom's Installation Guide](https://github.com/runslikebutter/ios-demo-app/wiki/Updating-Testing-Application-to-the-new-Monarch-Intercom) 
