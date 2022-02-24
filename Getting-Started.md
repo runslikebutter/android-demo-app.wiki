@@ -31,6 +31,20 @@ allprojects {
 }
 ```
 
+### Progaurd:
+Add the following lines to your proguard-rules.pro file.
+```
+# ButterflyMX
+-keep class com.butterflymx.sdk.core.rest.** { *; }
+-keep class com.butterflymx.sdk.call.rest.** { *; }
+-keep class moe.banana.jsonapi2.** { *; }
+-keep class org.pjsip.** { *; }
+# ButterflyMX for Twilio
+-keep class tvi.webrtc.** { *; }
+-keep class com.twilio.video.** { *; }
+-keepattributes InnerClasses
+```
+
 ### 2. Add dependencies
 In Android Studio, add the SDK dependency to your app-level `build.gradle` file:  
 ```
