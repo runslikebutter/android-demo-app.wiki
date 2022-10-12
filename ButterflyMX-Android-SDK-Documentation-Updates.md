@@ -55,5 +55,26 @@ implementation 'net.openid:appauth:0.10.0'
 implementation 'com.butterflymx:sdk-core:1.1.12@aar'
 implementation 'com.butterflymx:sdk-call:1.1.95@aar'
 ```
-## Installing the new Monarch Intercom
-[Monarch Intercom's Installation Guide](https://github.com/runslikebutter/ios-demo-app/wiki/Updating-Testing-Application-to-the-new-Monarch-Intercom) 
+
+## Update to version SDK Call 1.1.97 and Core 1.1.13
+Following changes are required in order to perform migration
+
+`Android minSdkVersion -> 24`
+
+`Kotlin version -> ‘1.6.10’ this is due to the Dagger library`
+
+`Dagger -> 2.41`
+
+`Moshi -> implementation “com.squareup.moshi:moshi-kotlin:1.14.0”`
+
+This no longer works
+```
+    implementation ‘com.butterflymx:sdk-core:1.1.12@aar’
+    implementation ‘com.butterflymx:sdk-call:1.1.96@aar’
+```
+
+Needs to be replaced with this.
+```
+    implementation files(‘libs/sdk-call-1.1.97.aar’)
+    implementation files(‘libs/sdk-core-1.1.13.aar’)
+```
