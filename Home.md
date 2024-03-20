@@ -13,11 +13,11 @@ To become familiar with the ButterflyMX Android SDK, review our demo app with ba
     - `sdk-core-1.1.16.aar`
     - `sdk-call-1.2.0.aar`
     
-    Place these in the Demo app `lib` folder:
+    Place these in the Demo app `libs` folder:
     
-    Example location on my Mac:  
+    Example location:  
     
-    `/Users/<user>/Documents/BmxDemoApp/android-demo-app/app/libs`
+    `~/android-demo-app/app/libs`
     
 - **In your `strings.xml` file add these entries:**
     
