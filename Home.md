@@ -18,6 +18,16 @@ To become familiar with the ButterflyMX Android SDK, review our demo app with ba
     Example location:  
     
     `~/android-demo-app/app/libs`
+
+- **In your gradle file in the `dependencies` block.**
+    
+    Add the following. 
+    > Pay attention to the version in the file names.
+    
+    ```kotlin
+    implementation files('libs/sdk-call-1.2.0.aar')
+    implementation files('libs/sdk-core-1.1.16.aar')
+    ```
     
 - **In your `strings.xml` file add these entries:**
     
@@ -36,15 +46,5 @@ To become familiar with the ButterflyMX Android SDK, review our demo app with ba
     clientId = context.getString(R.string.butterflymx_client_id)
     secretId = context.getString(R.string.butterflymx_secret_id)
     ```
-    
-- **In your gradle file in the `dependencies` block.**
-    
-    Add the following.    
-    
-    ```kotlin
-    implementation files('libs/sdk-call-release.aar')
-    implementation files('libs/sdk-core-release.aar')
-    ```
-    
 
 Now you can build the Demo app.
