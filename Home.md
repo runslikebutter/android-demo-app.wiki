@@ -29,7 +29,7 @@ To become familiar with the ButterflyMX Android SDK, review our demo app with ba
     implementation files('libs/sdk-core-1.1.16.aar')
     ```
     
-- **In your `strings.xml` file edit values for `butterflymx_client_id` and `butterflymx_secret_id` specific to `Sandbox` environment:**
+- **In your `strings.xml` file edit values for `sandbox_client_id` and `sandbox_secret_id` specific to `Sandbox` environment:**
     
     ```xml
     
