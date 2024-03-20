@@ -1,18 +1,48 @@
-# Using the ButterflyMX Android SDK
+# Android app
 
-The ButterflyMX Android SDK enables third-party partners to integrate ButterflyMX's Smart Intercom Solution in their app. You can create fully customized, branded apps that enable a voice or video chat with visitors for seamless guests access using ButterflyMX touch screen.
+To become familiar with the ButterflyMX Android SDK, review our demo app with basic functionality implemented.
 
-## Get started with Android sample apps
-Get started by downloading our Android sample app:
-* [Android sample app](https://github.com/runslikebutter/android-demo-app)
+- **Download latest released AAR files:**
+    
+    URL: https://github.com/runslikebutter/android-sdk-repository
+    
+    Latest versions are:
+    
+    - `sdk-core-1.1.16.aar`
+    - `sdk-call-1.2.0.aar`
+    
+    Place these in the Demo app `lib` folder:
+    
+    Example location on my Mac:  
+    
+    `/Users/<user>/Documents/BmxDemoApp/android-demo-app/app/libs`
+    
+- **In your `strings.xml` file add these entries:**
+    
+    ```xml
+    
+    // Using your CLIENT_ID & SECRET
+    
+    <string name="redirect_uri"> com.butterflymx.oauth://oauth</string>
+    <string name="butterflymx_client_id">[CLIENT_ID]</string>
+    <string name="butterflymx_secret_id">[SECRET]</string>
+    ```
+    
+    In `ButterflyMxConfigBuilder.kt` those values are referenced as following:
+    
+    ```kotlin
+    clientId = context.getString(R.string.butterflymx_client_id)
+    secretId = context.getString(R.string.butterflymx_secret_id)
+    ```
+    
+- **In your gradle file in the `dependencies` block.**
+    
+    Add the following.    
+    
+    ```kotlin
+    implementation files('libs/sdk-call-release.aar')
+    implementation files('libs/sdk-core-release.aar')
+    ```
+    
 
-See also
-
-* [Using sample Android app](https://github.com/runslikebutter/android-demo-app/wiki/Use-the-Sample-App) for more information about the Android sample app.
-
-## After you get those up and running, check out
-
-* [Get started with our SDK](https://github.com/runslikebutter/android-demo-app/wiki/Getting-Started)
-* [SDK Documentation Updates](https://github.com/runslikebutter/android-demo-app/wiki/ButterflyMX-Android-SDK-Documentation-Updates) for updates to the SDK documentation
-
-> Note: Please [contact us](mailto:support@butterflymx.com) for any integration or partnership program questions.
+Now you can build the Demo app.
