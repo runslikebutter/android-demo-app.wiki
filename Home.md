@@ -29,22 +29,21 @@ To become familiar with the ButterflyMX Android SDK, review our demo app with ba
     implementation files('libs/sdk-core-1.1.16.aar')
     ```
     
-- **In your `strings.xml` file add these entries:**
+- **In your `strings.xml` file edit values for `butterflymx_client_id` and `butterflymx_secret_id` specific to `Sandbox` environment:**
     
     ```xml
     
     // Using your CLIENT_ID & SECRET
     
-    <string name="redirect_uri"> com.butterflymx.oauth://oauth</string>
-    <string name="butterflymx_client_id">[CLIENT_ID]</string>
-    <string name="butterflymx_secret_id">[SECRET]</string>
+    <string name="sandbox_client_id">[SANDBOX_CLIENT_ID]</string>
+    <string name="sandbox_secret_id">[SANDBOX_CLIENT_SECRET]</string>
     ```
     
     In `ButterflyMxConfigBuilder.kt` those values are referenced as following:
     
     ```kotlin
-    clientId = context.getString(R.string.butterflymx_client_id)
-    secretId = context.getString(R.string.butterflymx_secret_id)
+    clientId = context.getString(R.string.sandbox_client_id)
+    secretId = context.getString(R.string.sandbox_secret_id)
     ```
 
 Now you can build the Demo app.
