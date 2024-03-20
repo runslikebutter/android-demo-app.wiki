@@ -1,4 +1,4 @@
-# Android app
+# ButterflyMX Android Demo App
 
 To become familiar with the ButterflyMX Android SDK, review our demo app with basic functionality implemented.
 
