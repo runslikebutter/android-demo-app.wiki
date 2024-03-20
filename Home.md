@@ -2,6 +2,8 @@
 
 To become familiar with the ButterflyMX Android SDK, review our demo app with basic functionality implemented.
 
+- **Clone this repository**
+
 - **Download latest released AAR files:**
     
     URL: https://github.com/runslikebutter/android-sdk-repository
