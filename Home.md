@@ -26,7 +26,7 @@ To become familiar with the ButterflyMX Android SDK, review our demo app with ba
     
     ```kotlin
     implementation files('libs/sdk-call-1.2.0.aar')
-    implementation files('libs/sdk-core-1.1.16.aar')
+    implementation files('libs/sdk-core-1.1.17.aar')
     ```
     
 - **In your `strings.xml` file edit values for `sandbox_client_id` and `sandbox_secret_id` specific to `Sandbox` environment:**
