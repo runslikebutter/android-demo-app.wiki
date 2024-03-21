@@ -10,7 +10,7 @@ To become familiar with the ButterflyMX Android SDK, review our demo app with ba
     
     Latest versions are:
     
-    - `sdk-core-1.1.16.aar`
+    - `sdk-core-1.1.17.aar`
     - `sdk-call-1.2.0.aar`
     
     Place these in the Demo app `libs` folder:
